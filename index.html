@@ -131,6 +131,11 @@ button:hover {
     transform: translateY(-2px);
 }
 
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
 .admin-btn {
     background: #172033;
     color: white;
@@ -333,6 +338,7 @@ input:focus {
 }
 
 @media (max-width: 800px) {
+
     .roles,
     .cards {
         grid-template-columns: 1fr;
@@ -364,11 +370,14 @@ input:focus {
 
 <body>
 
-<!-- MAIN HOME PAGE -->
+<!-- =====================================================
+     MAIN HOME PAGE
+     ===================================================== -->
 
 <div id="homePage">
 
 <header>
+
     <div class="logo">
         E-CAMPUS <span>EXAMINATION CENTER</span>
     </div>
@@ -377,9 +386,12 @@ input:focus {
         <span class="status-dot"></span>
         SYSTEM ONLINE
     </div>
+
 </header>
 
+
 <section class="hero">
+
     <h1>Online Examination Center</h1>
 
     <p>
@@ -387,13 +399,16 @@ input:focus {
         colleges, training institutions, professional bodies and
         independent examination providers.
     </p>
+
 </section>
+
 
 <section class="roles">
 
     <!-- ADMIN -->
 
     <div class="role-card">
+
         <div class="icon">🛡️</div>
 
         <h2>Administration</h2>
@@ -406,13 +421,18 @@ input:focus {
         <button
             class="admin-btn"
             onclick="openLogin('admin')">
+
             Admin Login
+
         </button>
+
     </div>
+
 
     <!-- LECTURER -->
 
     <div class="role-card">
+
         <div class="icon">👨‍🏫</div>
 
         <h2>Lecturer</h2>
@@ -425,13 +445,18 @@ input:focus {
         <button
             class="lecturer-btn"
             onclick="openLogin('lecturer')">
+
             Lecturer Login
+
         </button>
+
     </div>
+
 
     <!-- STUDENT -->
 
     <div class="role-card">
+
         <div class="icon">🎓</div>
 
         <h2>Student</h2>
@@ -444,11 +469,15 @@ input:focus {
         <button
             class="student-btn"
             onclick="openLogin('student')">
+
             Student Login
+
         </button>
+
     </div>
 
 </section>
+
 
 <footer>
     E-Campus Examination Center © 2026
@@ -457,7 +486,9 @@ input:focus {
 </div>
 
 
-<!-- LOGIN MODAL -->
+<!-- =====================================================
+     LOGIN MODAL
+     ===================================================== -->
 
 <div id="loginModal" class="modal">
 
@@ -466,14 +497,25 @@ input:focus {
         <button
             class="close-btn"
             onclick="closeLogin()">
+
             ×
+
         </button>
 
-        <h2 id="loginTitle">Login</h2>
 
-        <p class="login-subtitle" id="loginSubtitle">
+        <h2 id="loginTitle">
+            Login
+        </h2>
+
+
+        <p
+            class="login-subtitle"
+            id="loginSubtitle">
+
             Enter your examination center credentials.
+
         </p>
+
 
         <form id="loginForm">
 
@@ -488,6 +530,7 @@ input:focus {
                 required
                 autocomplete="email">
 
+
             <label for="password">
                 Password
             </label>
@@ -499,47 +542,71 @@ input:focus {
                 required
                 autocomplete="current-password">
 
+
             <button
                 type="submit"
                 class="login-submit"
                 id="loginButton">
+
                 Login
+
             </button>
 
         </form>
 
-        <div id="loading" class="loading">
+
+        <div
+            id="loading"
+            class="loading">
+
             Signing in...
+
         </div>
 
-        <div id="message" class="message"></div>
+
+        <div
+            id="message"
+            class="message">
+
+        </div>
 
     </div>
 
 </div>
 
 
-<!-- ADMIN DASHBOARD -->
+<!-- =====================================================
+     ADMIN DASHBOARD
+     ===================================================== -->
 
-<div id="adminDashboard" class="dashboard">
+<div
+    id="adminDashboard"
+    class="dashboard">
 
     <div class="dashboard-header">
 
-        <h2>🛡️ Examination Center — Administration</h2>
+        <h2>
+            🛡️ Examination Center — Administration
+        </h2>
 
         <button
             class="logout"
             onclick="logout()">
+
             Logout
+
         </button>
 
     </div>
+
 
     <div class="dashboard-content">
 
         <div class="welcome">
 
-            <h1>Administration Dashboard</h1>
+            <h1>
+                Administration Dashboard
+            </h1>
 
             <p>
                 Manage examination operations from this control center.
@@ -547,10 +614,15 @@ input:focus {
 
         </div>
 
+
         <div class="cards">
 
             <div class="dashboard-card">
-                <h3>📋 Examinations</h3>
+
+                <h3>
+                    📋 Examinations
+                </h3>
+
                 <p>
                     Create, schedule, lock and unlock examinations.
                 </p>
@@ -558,10 +630,16 @@ input:focus {
                 <button class="action">
                     Manage Exams
                 </button>
+
             </div>
 
+
             <div class="dashboard-card">
-                <h3>👥 Students</h3>
+
+                <h3>
+                    👥 Students
+                </h3>
+
                 <p>
                     View registered students and approve examination access.
                 </p>
@@ -569,10 +647,16 @@ input:focus {
                 <button class="action">
                     Manage Students
                 </button>
+
             </div>
 
+
             <div class="dashboard-card">
-                <h3>🔐 Security</h3>
+
+                <h3>
+                    🔐 Security
+                </h3>
+
                 <p>
                     Monitor examination sessions and student access.
                 </p>
@@ -580,6 +664,7 @@ input:focus {
                 <button class="action">
                     Security Center
                 </button>
+
             </div>
 
         </div>
@@ -589,27 +674,38 @@ input:focus {
 </div>
 
 
-<!-- LECTURER DASHBOARD -->
+<!-- =====================================================
+     LECTURER DASHBOARD
+     ===================================================== -->
 
-<div id="lecturerDashboard" class="dashboard">
+<div
+    id="lecturerDashboard"
+    class="dashboard">
 
     <div class="dashboard-header">
 
-        <h2>👨‍🏫 Examination Center — Lecturer</h2>
+        <h2>
+            👨‍🏫 Examination Center — Lecturer
+        </h2>
 
         <button
             class="logout"
             onclick="logout()">
+
             Logout
+
         </button>
 
     </div>
+
 
     <div class="dashboard-content">
 
         <div class="welcome">
 
-            <h1>Lecturer Dashboard</h1>
+            <h1>
+                Lecturer Dashboard
+            </h1>
 
             <p>
                 Prepare and manage your examinations.
@@ -617,10 +713,14 @@ input:focus {
 
         </div>
 
+
         <div class="cards">
 
             <div class="dashboard-card">
-                <h3>📝 Create Examination</h3>
+
+                <h3>
+                    📝 Create Examination
+                </h3>
 
                 <p>
                     Create a new examination and add questions.
@@ -629,10 +729,15 @@ input:focus {
                 <button class="action">
                     Create Exam
                 </button>
+
             </div>
 
+
             <div class="dashboard-card">
-                <h3>🤖 AI Question Generator</h3>
+
+                <h3>
+                    🤖 AI Question Generator
+                </h3>
 
                 <p>
                     Generate examination questions from topics
@@ -642,10 +747,15 @@ input:focus {
                 <button class="action">
                     Generate Questions
                 </button>
+
             </div>
 
+
             <div class="dashboard-card">
-                <h3>📊 Examination Monitoring</h3>
+
+                <h3>
+                    📊 Examination Monitoring
+                </h3>
 
                 <p>
                     Monitor students during an active examination.
@@ -654,6 +764,7 @@ input:focus {
                 <button class="action">
                     Monitor Exam
                 </button>
+
             </div>
 
         </div>
@@ -663,27 +774,38 @@ input:focus {
 </div>
 
 
-<!-- STUDENT DASHBOARD -->
+<!-- =====================================================
+     STUDENT DASHBOARD
+     ===================================================== -->
 
-<div id="studentDashboard" class="dashboard">
+<div
+    id="studentDashboard"
+    class="dashboard">
 
     <div class="dashboard-header">
 
-        <h2>🎓 E-Campus Examination Center — Student</h2>
+        <h2>
+            🎓 E-Campus Examination Center — Student
+        </h2>
 
         <button
             class="logout"
             onclick="logout()">
+
             Logout
+
         </button>
 
     </div>
+
 
     <div class="dashboard-content">
 
         <div class="welcome">
 
-            <h1>Student Examination Portal</h1>
+            <h1>
+                Student Examination Portal
+            </h1>
 
             <p>
                 Welcome to your examination center.
@@ -691,10 +813,14 @@ input:focus {
 
         </div>
 
+
         <div class="cards">
 
             <div class="dashboard-card">
-                <h3>📚 Preparation Room</h3>
+
+                <h3>
+                    📚 Preparation Room
+                </h3>
 
                 <p>
                     Prepare for upcoming examinations
@@ -704,10 +830,15 @@ input:focus {
                 <button class="action">
                     Enter Prep Room
                 </button>
+
             </div>
 
+
             <div class="dashboard-card">
-                <h3>⏱️ Upcoming Examination</h3>
+
+                <h3>
+                    ⏱️ Upcoming Examination
+                </h3>
 
                 <p>
                     Your scheduled examinations will appear here.
@@ -716,10 +847,15 @@ input:focus {
                 <button class="action">
                     View Examination
                 </button>
+
             </div>
 
+
             <div class="dashboard-card">
-                <h3>🔒 Examination Room</h3>
+
+                <h3>
+                    🔒 Examination Room
+                </h3>
 
                 <p>
                     The examination room will open automatically
@@ -729,6 +865,7 @@ input:focus {
                 <button class="action">
                     Enter Examination
                 </button>
+
             </div>
 
         </div>
@@ -737,6 +874,10 @@ input:focus {
 
 </div>
 
+
+<!-- =====================================================
+     JAVASCRIPT
+     ===================================================== -->
 
 <script>
 
@@ -749,6 +890,7 @@ const SUPABASE_URL =
 
 const SUPABASE_ANON_KEY =
     "sb_publishable_Dw3tmVPtZ5cxG9aBHIPBnQ_WiJOqeCF";
+
 
 const supabaseClient =
     window.supabase.createClient(
@@ -784,38 +926,47 @@ function openLogin(role) {
     const message =
         document.getElementById("message");
 
+
     message.className = "message";
-    message.innerHTML = "";
+    message.textContent = "";
+
 
     document.getElementById("email").value = "";
     document.getElementById("password").value = "";
 
+
     if (role === "admin") {
 
-        title.innerHTML = "Administration Login";
+        title.textContent =
+            "Administration Login";
 
-        subtitle.innerHTML =
+        subtitle.textContent =
             "Sign in to manage the examination center.";
 
     }
 
+
     if (role === "lecturer") {
 
-        title.innerHTML = "Lecturer Login";
+        title.textContent =
+            "Lecturer Login";
 
-        subtitle.innerHTML =
+        subtitle.textContent =
             "Sign in to prepare and manage examinations.";
 
     }
 
+
     if (role === "student") {
 
-        title.innerHTML = "Student Login";
+        title.textContent =
+            "Student Login";
 
-        subtitle.innerHTML =
+        subtitle.textContent =
             "Sign in to access your examinations.";
 
     }
+
 
     modal.classList.add("show");
 
@@ -844,7 +995,7 @@ function showMessage(text, type) {
     const message =
         document.getElementById("message");
 
-    message.innerHTML = text;
+    message.textContent = text;
 
     message.className =
         "message " + type;
@@ -857,81 +1008,216 @@ function showMessage(text, type) {
    ========================================================= */
 
 document
-.getElementById("loginForm")
-.addEventListener("submit", async function(event) {
+    .getElementById("loginForm")
+    .addEventListener(
+        "submit",
+        async function(event) {
 
-    event.preventDefault();
+            event.preventDefault();
 
-    const email =
-        document.getElementById("email").value.trim();
 
-    const password =
-        document.getElementById("password").value;
+            const email =
+                document
+                    .getElementById("email")
+                    .value
+                    .trim();
 
-    const loginButton =
-        document.getElementById("loginButton");
 
-    const loading =
-        document.getElementById("loading");
+            const password =
+                document
+                    .getElementById("password")
+                    .value;
 
-    loginButton.disabled = true;
 
-    loading.style.display = "block";
+            const loginButton =
+                document
+                    .getElementById("loginButton");
 
-    showMessage("", "success");
 
-    try {
+            const loading =
+                document
+                    .getElementById("loading");
 
-        const {
-            data,
-            error
-        } = await supabaseClient.auth.signInWithPassword({
-            email: email,
-            password: password
-        });
 
-        if (error) {
-            throw error;
+            loginButton.disabled = true;
+
+            loading.style.display = "block";
+
+
+            document
+                .getElementById("message")
+                .className = "message";
+
+
+            try {
+
+                /* -----------------------------------------
+                   SUPABASE AUTHENTICATION
+                   ----------------------------------------- */
+
+                const {
+                    data,
+                    error
+                } =
+                    await supabaseClient
+                        .auth
+                        .signInWithPassword({
+
+                            email: email,
+
+                            password: password
+
+                        });
+
+
+                if (error) {
+                    throw error;
+                }
+
+
+                if (!data.user) {
+
+                    throw new Error(
+                        "Login failed. No user account was returned."
+                    );
+
+                }
+
+
+                /* -----------------------------------------
+                   GET USER ROLE
+                   ----------------------------------------- */
+
+                const appRole =
+                    data.user
+                        .app_metadata
+                        ?.role;
+
+
+                const userRole =
+                    data.user
+                        .user_metadata
+                        ?.role;
+
+
+                const role =
+                    appRole || userRole;
+
+
+                /* -----------------------------------------
+                   ADMIN ROLE CHECK
+                   ----------------------------------------- */
+
+                if (selectedRole === "admin") {
+
+                    if (role !== "admin") {
+
+                        await supabaseClient
+                            .auth
+                            .signOut();
+
+
+                        throw new Error(
+                            "This account is not registered as an administrator."
+                        );
+
+                    }
+
+                }
+
+
+                /* -----------------------------------------
+                   LECTURER ROLE CHECK
+                   ----------------------------------------- */
+
+                if (selectedRole === "lecturer") {
+
+                    if (role !== "lecturer") {
+
+                        await supabaseClient
+                            .auth
+                            .signOut();
+
+
+                        throw new Error(
+                            "This account is not registered as a lecturer."
+                        );
+
+                    }
+
+                }
+
+
+                /* -----------------------------------------
+                   STUDENT ROLE CHECK
+                   ----------------------------------------- */
+
+                if (selectedRole === "student") {
+
+                    if (role !== "student") {
+
+                        await supabaseClient
+                            .auth
+                            .signOut();
+
+
+                        throw new Error(
+                            "This account is not registered as a student."
+                        );
+
+                    }
+
+                }
+
+
+                /* -----------------------------------------
+                   LOGIN SUCCESS
+                   ----------------------------------------- */
+
+                showMessage(
+                    "Login successful. Opening dashboard...",
+                    "success"
+                );
+
+
+                setTimeout(
+                    function() {
+
+                        closeLogin();
+
+                        openDashboard(
+                            selectedRole
+                        );
+
+                    },
+                    400
+                );
+
+
+            } catch (error) {
+
+                console.error(
+                    "Login error:",
+                    error
+                );
+
+
+                showMessage(
+                    error.message ||
+                    "Unable to login. Please check your email and password.",
+                    "error"
+                );
+
+            } finally {
+
+                loginButton.disabled = false;
+
+                loading.style.display = "none";
+
+            }
+
         }
-
-        if (!data.user) {
-            throw new Error(
-                "Login failed. No user account was returned."
-            );
-        }
-
-        showMessage(
-            "Login successful. Opening your dashboard...",
-            "success"
-        );
-
-        setTimeout(function() {
-
-            closeLogin();
-
-            openDashboard(selectedRole);
-
-        }, 500);
-
-    } catch (error) {
-
-        console.error(error);
-
-        showMessage(
-            error.message ||
-            "Unable to login. Please check your email and password.",
-            "error"
-        );
-
-    } finally {
-
-        loginButton.disabled = false;
-
-        loading.style.display = "none";
-
-    }
-
-});
+    );
 
 
 /* =========================================================
@@ -944,17 +1230,21 @@ function openDashboard(role) {
         .getElementById("homePage")
         .classList.add("hidden");
 
+
     document
         .getElementById("adminDashboard")
         .classList.remove("active");
+
 
     document
         .getElementById("lecturerDashboard")
         .classList.remove("active");
 
+
     document
         .getElementById("studentDashboard")
         .classList.remove("active");
+
 
     if (role === "admin") {
 
@@ -964,6 +1254,7 @@ function openDashboard(role) {
 
     }
 
+
     if (role === "lecturer") {
 
         document
@@ -971,6 +1262,7 @@ function openDashboard(role) {
             .classList.add("active");
 
     }
+
 
     if (role === "student") {
 
@@ -991,25 +1283,34 @@ async function logout() {
 
     try {
 
-        await supabaseClient.auth.signOut();
+        await supabaseClient
+            .auth
+            .signOut();
 
     } catch (error) {
 
-        console.error(error);
+        console.error(
+            "Logout error:",
+            error
+        );
 
     }
+
 
     document
         .getElementById("adminDashboard")
         .classList.remove("active");
 
+
     document
         .getElementById("lecturerDashboard")
         .classList.remove("active");
 
+
     document
         .getElementById("studentDashboard")
         .classList.remove("active");
+
 
     document
         .getElementById("homePage")
@@ -1019,7 +1320,7 @@ async function logout() {
 
 
 /* =========================================================
-   CHECK EXISTING LOGIN SESSION
+   CHECK SESSION
    ========================================================= */
 
 async function checkSession() {
@@ -1028,7 +1329,11 @@ async function checkSession() {
 
         const {
             data
-        } = await supabaseClient.auth.getSession();
+        } =
+            await supabaseClient
+                .auth
+                .getSession();
+
 
         if (data.session) {
 
@@ -1051,7 +1356,7 @@ async function checkSession() {
 
 
 /* =========================================================
-   START
+   START APPLICATION
    ========================================================= */
 
 checkSession();
