@@ -3,366 +3,360 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0f172a">
 <title>E-Campus Examination Center</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-*{
-    box-sizing:border-box;
-    margin:0;
-    padding:0;
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
-body{
-    font-family:Arial,Helvetica,sans-serif;
-    background:#eef2f7;
-    color:#111827;
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #eef2f7;
+    color: #172033;
+    min-height: 100vh;
 }
 
-header{
-    background:#0f172a;
-    color:white;
-    padding:22px 25px;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:15px;
-    position:sticky;
-    top:0;
-    z-index:100;
+header {
+    background: #0f172a;
+    color: white;
+    padding: 24px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
 }
 
-.logo{
-    font-size:25px;
-    font-weight:800;
+.logo {
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1.1;
 }
 
-.logo span{
-    color:#3b82f6;
+.logo span {
+    color: #3b82f6;
 }
 
-.online{
-    background:#064e3b;
-    color:#86efac;
-    padding:10px 15px;
-    border-radius:30px;
-    font-size:14px;
+.status {
+    background: #064e3b;
+    color: #a7f3d0;
+    padding: 12px 18px;
+    border-radius: 35px;
+    font-size: 16px;
+    white-space: nowrap;
 }
 
-.container{
-    width:94%;
-    max-width:1200px;
-    margin:30px auto;
+.status-dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    background: #4ade80;
+    border-radius: 50%;
+    margin-right: 7px;
 }
 
-.hero{
-    text-align:center;
-    padding:35px 15px;
+.hero {
+    text-align: center;
+    padding: 55px 20px 30px;
 }
 
-.hero h1{
-    font-size:42px;
-    margin-bottom:15px;
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
 }
 
-.hero p{
-    color:#64748b;
-    font-size:18px;
-    line-height:1.7;
+.hero p {
+    max-width: 850px;
+    margin: auto;
+    color: #64748b;
+    font-size: 21px;
+    line-height: 1.7;
 }
 
-.cards{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:25px;
-    margin-top:20px;
+.roles {
+    width: min(1050px, 94%);
+    margin: 30px auto 60px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
 }
 
-.card{
-    background:white;
-    border-radius:25px;
-    padding:35px 25px;
-    box-shadow:0 10px 30px rgba(15,23,42,.08);
-    text-align:center;
+.role-card {
+    background: white;
+    border-radius: 28px;
+    padding: 45px 28px;
+    text-align: center;
+    box-shadow: 0 12px 35px rgba(15, 23, 42, 0.08);
+    transition: 0.2s;
 }
 
-.icon{
-    font-size:55px;
-    margin-bottom:15px;
+.role-card:hover {
+    transform: translateY(-4px);
 }
 
-.card h2{
-    margin-bottom:12px;
+.icon {
+    font-size: 65px;
+    margin-bottom: 20px;
 }
 
-.card p{
-    color:#64748b;
-    line-height:1.6;
-    margin-bottom:25px;
+.role-card h2 {
+    font-size: 30px;
+    margin-bottom: 15px;
 }
 
-button{
-    border:0;
-    border-radius:12px;
-    padding:14px 22px;
-    font-size:16px;
-    font-weight:700;
-    cursor:pointer;
-    background:#2563eb;
-    color:white;
+.role-card p {
+    color: #64748b;
+    font-size: 17px;
+    line-height: 1.6;
+    min-height: 80px;
 }
 
-button:hover{
-    opacity:.9;
+button {
+    border: none;
+    cursor: pointer;
+    font-size: 17px;
+    font-weight: 700;
+    padding: 15px 28px;
+    border-radius: 12px;
+    margin-top: 22px;
+    transition: 0.2s;
 }
 
-.btn-dark{
-    background:#0f172a;
+button:hover {
+    transform: translateY(-2px);
 }
 
-.btn-green{
-    background:#059669;
+.admin-btn {
+    background: #172033;
+    color: white;
 }
 
-.btn-red{
-    background:#dc2626;
+.lecturer-btn {
+    background: #2563eb;
+    color: white;
 }
 
-.btn-gray{
-    background:#64748b;
+.student-btn {
+    background: #059669;
+    color: white;
 }
 
-.hidden{
-    display:none!important;
+footer {
+    background: #0f172a;
+    color: #94a3b8;
+    text-align: center;
+    padding: 25px;
 }
 
-.auth-box{
-    width:95%;
-    max-width:480px;
-    margin:45px auto;
-    background:white;
-    padding:35px;
-    border-radius:25px;
-    box-shadow:0 15px 40px rgba(0,0,0,.1);
+/* LOGIN MODAL */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.75);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 1000;
 }
 
-.auth-box h2{
-    text-align:center;
-    margin-bottom:25px;
+.modal.show {
+    display: flex;
 }
 
-input,select,textarea{
-    width:100%;
-    padding:14px;
-    margin:8px 0 15px;
-    border:1px solid #cbd5e1;
-    border-radius:10px;
-    font-size:15px;
-    background:white;
+.login-box {
+    width: min(450px, 100%);
+    background: white;
+    border-radius: 25px;
+    padding: 35px;
+    box-shadow: 0 25px 80px rgba(0,0,0,0.3);
 }
 
-textarea{
-    min-height:110px;
-    resize:vertical;
+.login-box h2 {
+    font-size: 30px;
+    margin-bottom: 8px;
 }
 
-label{
-    font-weight:700;
-    font-size:14px;
+.login-subtitle {
+    color: #64748b;
+    margin-bottom: 25px;
 }
 
-.auth-actions{
-    display:flex;
-    gap:10px;
-    flex-wrap:wrap;
-    margin-top:10px;
+label {
+    display: block;
+    font-weight: 700;
+    margin: 16px 0 8px;
 }
 
-.dashboard-header{
-    background:white;
-    border-radius:20px;
-    padding:25px;
-    margin-bottom:25px;
-    box-shadow:0 8px 25px rgba(0,0,0,.06);
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:15px;
+input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 16px;
+    outline: none;
 }
 
-.dashboard-header h1{
-    font-size:28px;
+input:focus {
+    border-color: #2563eb;
 }
 
-.dashboard-header p{
-    color:#64748b;
-    margin-top:5px;
+.login-submit {
+    width: 100%;
+    background: #2563eb;
+    color: white;
+    margin-top: 25px;
 }
 
-.grid{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:20px;
+.close-btn {
+    float: right;
+    background: #e2e8f0;
+    color: #172033;
+    padding: 8px 13px;
+    margin: 0;
+    border-radius: 50%;
 }
 
-.stat{
-    background:white;
-    border-radius:18px;
-    padding:25px;
-    box-shadow:0 8px 25px rgba(0,0,0,.05);
+.message {
+    display: none;
+    padding: 13px;
+    border-radius: 10px;
+    margin-top: 15px;
+    line-height: 1.5;
 }
 
-.stat h3{
-    color:#64748b;
-    font-size:14px;
-    margin-bottom:10px;
+.message.error {
+    display: block;
+    background: #fee2e2;
+    color: #991b1b;
 }
 
-.stat strong{
-    font-size:32px;
+.message.success {
+    display: block;
+    background: #dcfce7;
+    color: #166534;
 }
 
-.panel{
-    background:white;
-    border-radius:20px;
-    padding:25px;
-    margin-top:25px;
-    box-shadow:0 8px 25px rgba(0,0,0,.05);
+.loading {
+    display: none;
+    text-align: center;
+    margin-top: 15px;
+    color: #2563eb;
+    font-weight: bold;
 }
 
-.panel h2{
-    margin-bottom:20px;
+/* DASHBOARD */
+
+.dashboard {
+    display: none;
+    min-height: 100vh;
+    background: #f1f5f9;
 }
 
-.exam-card{
-    border:1px solid #e2e8f0;
-    border-radius:16px;
-    padding:20px;
-    margin-bottom:15px;
+.dashboard.active {
+    display: block;
 }
 
-.exam-card h3{
-    margin-bottom:8px;
+.dashboard-header {
+    background: #0f172a;
+    color: white;
+    padding: 18px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
-.exam-card p{
-    color:#64748b;
-    margin:6px 0;
+.dashboard-header h2 {
+    font-size: 23px;
 }
 
-.badge{
-    display:inline-block;
-    padding:6px 10px;
-    border-radius:20px;
-    font-size:12px;
-    font-weight:700;
-    margin:5px 0;
+.logout {
+    background: #dc2626;
+    color: white;
+    padding: 10px 17px;
+    margin: 0;
 }
 
-.scheduled{
-    background:#dbeafe;
-    color:#1d4ed8;
+.dashboard-content {
+    width: min(1100px, 94%);
+    margin: 30px auto;
 }
 
-.open{
-    background:#dcfce7;
-    color:#166534;
+.welcome {
+    background: white;
+    padding: 28px;
+    border-radius: 20px;
+    margin-bottom: 25px;
 }
 
-.closed{
-    background:#fee2e2;
-    color:#991b1b;
+.welcome h1 {
+    margin-bottom: 8px;
 }
 
-.question{
-    background:#f8fafc;
-    border:1px solid #e2e8f0;
-    padding:20px;
-    border-radius:15px;
-    margin-bottom:20px;
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
 }
 
-.question h3{
-    margin-bottom:15px;
+.dashboard-card {
+    background: white;
+    padding: 28px;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(15,23,42,0.06);
 }
 
-.option{
-    background:white;
-    border:1px solid #cbd5e1;
-    padding:12px;
-    border-radius:10px;
-    margin:8px 0;
+.dashboard-card h3 {
+    margin-bottom: 10px;
 }
 
-.timer{
-    position:sticky;
-    top:90px;
-    z-index:50;
-    background:#991b1b;
-    color:white;
-    padding:15px;
-    border-radius:15px;
-    text-align:center;
-    font-size:24px;
-    font-weight:800;
-    margin-bottom:20px;
+.dashboard-card p {
+    color: #64748b;
+    line-height: 1.5;
 }
 
-.notice{
-    padding:15px;
-    border-radius:12px;
-    margin-bottom:15px;
-    line-height:1.5;
+.action {
+    background: #2563eb;
+    color: white;
+    width: 100%;
+    margin-top: 18px;
 }
 
-.notice-info{
-    background:#dbeafe;
-    color:#1e40af;
+.hidden {
+    display: none !important;
 }
 
-.notice-success{
-    background:#dcfce7;
-    color:#166534;
-}
-
-.notice-error{
-    background:#fee2e2;
-    color:#991b1b;
-}
-
-.loading{
-    text-align:center;
-    padding:40px;
-    color:#64748b;
-}
-
-footer{
-    text-align:center;
-    color:#64748b;
-    padding:40px 15px;
-}
-
-@media(max-width:800px){
-    .cards,.grid{
-        grid-template-columns:1fr;
+@media (max-width: 800px) {
+    .roles,
+    .cards {
+        grid-template-columns: 1fr;
     }
 
-    .hero h1{
-        font-size:32px;
+    .hero h1 {
+        font-size: 38px;
     }
 
-    header{
-        padding:18px;
+    .hero p {
+        font-size: 18px;
     }
 
-    .logo{
-        font-size:20px;
+    header {
+        align-items: flex-start;
     }
 
-    .dashboard-header{
-        flex-direction:column;
-        align-items:flex-start;
+    .logo {
+        font-size: 23px;
+    }
+
+    .status {
+        font-size: 13px;
+        padding: 10px;
     }
 }
 </style>
@@ -370,2170 +364,703 @@ footer{
 
 <body>
 
+<!-- MAIN HOME PAGE -->
+
+<div id="homePage">
+
 <header>
     <div class="logo">
         E-CAMPUS <span>EXAMINATION CENTER</span>
     </div>
-    <div class="online">● SYSTEM ONLINE</div>
+
+    <div class="status">
+        <span class="status-dot"></span>
+        SYSTEM ONLINE
+    </div>
 </header>
 
-<!-- HOME -->
-<section id="homePage">
+<section class="hero">
+    <h1>Online Examination Center</h1>
 
-    <div class="container">
-
-        <div class="hero">
-            <h1>Online Examination Center</h1>
-            <p>
-                A secure digital examination environment for universities,
-                colleges, training institutions, professional bodies and
-                independent examination providers.
-            </p>
-        </div>
-
-        <div class="cards">
-
-            <div class="card">
-                <div class="icon">🛡️</div>
-                <h2>Administration</h2>
-                <p>
-                    Manage examinations, students, approvals,
-                    schedules and examination security.
-                </p>
-                <button class="btn-dark" onclick="showLogin('admin')">
-                    Admin Login
-                </button>
-            </div>
-
-            <div class="card">
-                <div class="icon">👨‍🏫</div>
-                <h2>Lecturer</h2>
-                <p>
-                    Prepare examinations, manage questions
-                    and monitor examination progress.
-                </p>
-                <button onclick="showLogin('lecturer')">
-                    Lecturer Login
-                </button>
-            </div>
-
-            <div class="card">
-                <div class="icon">🎓</div>
-                <h2>Student</h2>
-                <p>
-                    Access your examination, preparation room
-                    and scheduled assessments.
-                </p>
-                <button class="btn-green" onclick="showLogin('student')">
-                    Student Login
-                </button>
-            </div>
-
-        </div>
-
-    </div>
-
+    <p>
+        A secure digital examination environment for universities,
+        colleges, training institutions, professional bodies and
+        independent examination providers.
+    </p>
 </section>
 
+<section class="roles">
 
-<!-- LOGIN -->
-<section id="loginPage" class="hidden">
+    <!-- ADMIN -->
 
-    <div class="auth-box">
+    <div class="role-card">
+        <div class="icon">🛡️</div>
 
-        <h2 id="loginTitle">Login</h2>
+        <h2>Administration</h2>
 
-        <div id="loginMessage"></div>
-
-        <label>Email Address</label>
-        <input id="loginEmail" type="email" placeholder="Enter email">
-
-        <label>Password</label>
-        <input id="loginPassword" type="password" placeholder="Enter password">
-
-        <div class="auth-actions">
-            <button onclick="login()">Login</button>
-            <button class="btn-gray" onclick="showHome()">Back</button>
-        </div>
-
-        <hr style="margin:25px 0;border:0;border-top:1px solid #e2e8f0">
-
-        <p style="text-align:center;color:#64748b;margin-bottom:12px">
-            New student or lecturer?
+        <p>
+            Manage examinations, students, approvals,
+            schedules and examination security.
         </p>
-
-        <button class="btn-green" style="width:100%" onclick="showSignup()">
-            Create Account
-        </button>
-
-    </div>
-
-</section>
-
-
-<!-- SIGNUP -->
-<section id="signupPage" class="hidden">
-
-    <div class="auth-box">
-
-        <h2>Create Account</h2>
-
-        <div id="signupMessage"></div>
-
-        <label>Full Name</label>
-        <input id="signupName" type="text" placeholder="Full name">
-
-        <label>Email Address</label>
-        <input id="signupEmail" type="email" placeholder="Email">
-
-        <label>Password</label>
-        <input id="signupPassword" type="password" placeholder="Minimum 6 characters">
-
-        <label>Account Type</label>
-        <select id="signupRole">
-            <option value="student">Student</option>
-            <option value="lecturer">Lecturer</option>
-        </select>
-
-        <button style="width:100%" onclick="signup()">
-            Create Account
-        </button>
 
         <button
-            class="btn-gray"
-            style="width:100%;margin-top:10px"
-            onclick="showHome()">
-            Back
+            class="admin-btn"
+            onclick="openLogin('admin')">
+            Admin Login
         </button>
-
     </div>
 
-</section>
+    <!-- LECTURER -->
 
+    <div class="role-card">
+        <div class="icon">👨‍🏫</div>
 
-<!-- ADMIN DASHBOARD -->
-<section id="adminPage" class="hidden">
+        <h2>Lecturer</h2>
 
-<div class="container">
-
-    <div class="dashboard-header">
-
-        <div>
-            <h1>Administration Dashboard</h1>
-            <p id="adminUser"></p>
-        </div>
-
-        <button class="btn-red" onclick="logout()">
-            Logout
-        </button>
-
-    </div>
-
-    <div id="adminMessage"></div>
-
-    <div class="grid">
-
-        <div class="stat">
-            <h3>EXAMINATIONS</h3>
-            <strong id="adminExamCount">0</strong>
-        </div>
-
-        <div class="stat">
-            <h3>STUDENTS</h3>
-            <strong id="adminStudentCount">0</strong>
-        </div>
-
-        <div class="stat">
-            <h3>SYSTEM</h3>
-            <strong>ONLINE</strong>
-        </div>
-
-    </div>
-
-
-    <div class="panel">
-
-        <h2>Create Examination</h2>
-
-        <label>Exam Title</label>
-        <input id="adminExamTitle" placeholder="Example: Web Development Examination">
-
-        <label>Course / Subject</label>
-        <input id="adminExamCourse" placeholder="Example: Web Development">
-
-        <label>Description</label>
-        <textarea id="adminExamDescription"
-        placeholder="Examination instructions"></textarea>
-
-        <label>Start Date & Time</label>
-        <input id="adminStartTime" type="datetime-local">
-
-        <label>End Date & Time</label>
-        <input id="adminEndTime" type="datetime-local">
-
-        <label>Duration (minutes)</label>
-        <input id="adminDuration" type="number" value="60">
-
-        <button onclick="createExam('admin')">
-            Create Examination
-        </button>
-
-    </div>
-
-
-    <div class="panel">
-
-        <h2>Examinations</h2>
-
-        <div id="adminExams">
-            <div class="loading">Loading examinations...</div>
-        </div>
-
-    </div>
-
-</div>
-
-</section>
-
-
-<!-- LECTURER DASHBOARD -->
-<section id="lecturerPage" class="hidden">
-
-<div class="container">
-
-    <div class="dashboard-header">
-
-        <div>
-            <h1>Lecturer Dashboard</h1>
-            <p id="lecturerUser"></p>
-        </div>
-
-        <button class="btn-red" onclick="logout()">
-            Logout
-        </button>
-
-    </div>
-
-    <div id="lecturerMessage"></div>
-
-    <div class="panel">
-
-        <h2>Create Examination</h2>
-
-        <label>Exam Title</label>
-        <input id="lecturerExamTitle"
-        placeholder="Example: Software Engineering Test">
-
-        <label>Course / Subject</label>
-        <input id="lecturerExamCourse"
-        placeholder="Example: Software Engineering">
-
-        <label>Description</label>
-        <textarea id="lecturerExamDescription"
-        placeholder="Instructions for students"></textarea>
-
-        <label>Start Date & Time</label>
-        <input id="lecturerStartTime" type="datetime-local">
-
-        <label>End Date & Time</label>
-        <input id="lecturerEndTime" type="datetime-local">
-
-        <label>Duration (minutes)</label>
-        <input id="lecturerDuration" type="number" value="60">
-
-        <button onclick="createExam('lecturer')">
-            Create Examination
-        </button>
-
-    </div>
-
-
-    <div class="panel">
-
-        <h2>My Examinations</h2>
-
-        <div id="lecturerExams">
-            <div class="loading">Loading examinations...</div>
-        </div>
-
-    </div>
-
-</div>
-
-</section>
-
-
-<!-- STUDENT DASHBOARD -->
-<section id="studentPage" class="hidden">
-
-<div class="container">
-
-    <div class="dashboard-header">
-
-        <div>
-            <h1>Student Examination Portal</h1>
-            <p id="studentUser"></p>
-        </div>
-
-        <button class="btn-red" onclick="logout()">
-            Logout
-        </button>
-
-    </div>
-
-    <div id="studentMessage"></div>
-
-    <div class="panel">
-
-        <h2>📚 Examination Room</h2>
-
-        <p style="color:#64748b;margin-bottom:20px">
-            Your available examinations will appear below.
-            An examination cannot be opened before its scheduled
-            start time.
+        <p>
+            Prepare examinations, manage questions
+            and monitor examination progress.
         </p>
-
-        <div id="studentExams">
-            <div class="loading">Loading examinations...</div>
-        </div>
-
-    </div>
-
-    <div class="panel">
-
-        <h2>📖 Preparation Room</h2>
-
-        <div class="notice notice-info">
-            Your preparation room will contain previous examinations,
-            practice assessments and other preparation material.
-        </div>
-
-        <p style="color:#64748b">
-            Preparation resources will be added in the next version.
-        </p>
-
-    </div>
-
-</div>
-
-</section>
-
-
-<!-- EXAM PAGE -->
-<section id="examPage" class="hidden">
-
-<div class="container">
-
-    <div class="dashboard-header">
-
-        <div>
-            <h1 id="examTitle"></h1>
-            <p id="examCourse"></p>
-        </div>
-
-        <button class="btn-red" onclick="leaveExam()">
-            Leave Exam
-        </button>
-
-    </div>
-
-    <div id="examMessage"></div>
-
-    <div id="examTimer" class="timer">
-        00:00:00
-    </div>
-
-    <div class="panel">
-
-        <div id="examQuestions"></div>
 
         <button
-            class="btn-green"
-            style="width:100%;font-size:18px"
-            onclick="submitExam()">
-            SUBMIT EXAMINATION
+            class="lecturer-btn"
+            onclick="openLogin('lecturer')">
+            Lecturer Login
         </button>
-
     </div>
 
-</div>
+    <!-- STUDENT -->
+
+    <div class="role-card">
+        <div class="icon">🎓</div>
+
+        <h2>Student</h2>
+
+        <p>
+            Access your examination, preparation room
+            and scheduled assessments.
+        </p>
+
+        <button
+            class="student-btn"
+            onclick="openLogin('student')">
+            Student Login
+        </button>
+    </div>
 
 </section>
-
 
 <footer>
     E-Campus Examination Center © 2026
 </footer>
 
+</div>
+
+
+<!-- LOGIN MODAL -->
+
+<div id="loginModal" class="modal">
+
+    <div class="login-box">
+
+        <button
+            class="close-btn"
+            onclick="closeLogin()">
+            ×
+        </button>
+
+        <h2 id="loginTitle">Login</h2>
+
+        <p class="login-subtitle" id="loginSubtitle">
+            Enter your examination center credentials.
+        </p>
+
+        <form id="loginForm">
+
+            <label for="email">
+                Email Address
+            </label>
+
+            <input
+                type="email"
+                id="email"
+                placeholder="Enter your email"
+                required
+                autocomplete="email">
+
+            <label for="password">
+                Password
+            </label>
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+                required
+                autocomplete="current-password">
+
+            <button
+                type="submit"
+                class="login-submit"
+                id="loginButton">
+                Login
+            </button>
+
+        </form>
+
+        <div id="loading" class="loading">
+            Signing in...
+        </div>
+
+        <div id="message" class="message"></div>
+
+    </div>
+
+</div>
+
+
+<!-- ADMIN DASHBOARD -->
+
+<div id="adminDashboard" class="dashboard">
+
+    <div class="dashboard-header">
+
+        <h2>🛡️ Examination Center — Administration</h2>
+
+        <button
+            class="logout"
+            onclick="logout()">
+            Logout
+        </button>
+
+    </div>
+
+    <div class="dashboard-content">
+
+        <div class="welcome">
+
+            <h1>Administration Dashboard</h1>
+
+            <p>
+                Manage examination operations from this control center.
+            </p>
+
+        </div>
+
+        <div class="cards">
+
+            <div class="dashboard-card">
+                <h3>📋 Examinations</h3>
+                <p>
+                    Create, schedule, lock and unlock examinations.
+                </p>
+
+                <button class="action">
+                    Manage Exams
+                </button>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>👥 Students</h3>
+                <p>
+                    View registered students and approve examination access.
+                </p>
+
+                <button class="action">
+                    Manage Students
+                </button>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>🔐 Security</h3>
+                <p>
+                    Monitor examination sessions and student access.
+                </p>
+
+                <button class="action">
+                    Security Center
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- LECTURER DASHBOARD -->
+
+<div id="lecturerDashboard" class="dashboard">
+
+    <div class="dashboard-header">
+
+        <h2>👨‍🏫 Examination Center — Lecturer</h2>
+
+        <button
+            class="logout"
+            onclick="logout()">
+            Logout
+        </button>
+
+    </div>
+
+    <div class="dashboard-content">
+
+        <div class="welcome">
+
+            <h1>Lecturer Dashboard</h1>
+
+            <p>
+                Prepare and manage your examinations.
+            </p>
+
+        </div>
+
+        <div class="cards">
+
+            <div class="dashboard-card">
+                <h3>📝 Create Examination</h3>
+
+                <p>
+                    Create a new examination and add questions.
+                </p>
+
+                <button class="action">
+                    Create Exam
+                </button>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>🤖 AI Question Generator</h3>
+
+                <p>
+                    Generate examination questions from topics
+                    and learning objectives.
+                </p>
+
+                <button class="action">
+                    Generate Questions
+                </button>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>📊 Examination Monitoring</h3>
+
+                <p>
+                    Monitor students during an active examination.
+                </p>
+
+                <button class="action">
+                    Monitor Exam
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- STUDENT DASHBOARD -->
+
+<div id="studentDashboard" class="dashboard">
+
+    <div class="dashboard-header">
+
+        <h2>🎓 E-Campus Examination Center — Student</h2>
+
+        <button
+            class="logout"
+            onclick="logout()">
+            Logout
+        </button>
+
+    </div>
+
+    <div class="dashboard-content">
+
+        <div class="welcome">
+
+            <h1>Student Examination Portal</h1>
+
+            <p>
+                Welcome to your examination center.
+            </p>
+
+        </div>
+
+        <div class="cards">
+
+            <div class="dashboard-card">
+                <h3>📚 Preparation Room</h3>
+
+                <p>
+                    Prepare for upcoming examinations
+                    using available preparation materials.
+                </p>
+
+                <button class="action">
+                    Enter Prep Room
+                </button>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>⏱️ Upcoming Examination</h3>
+
+                <p>
+                    Your scheduled examinations will appear here.
+                </p>
+
+                <button class="action">
+                    View Examination
+                </button>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>🔒 Examination Room</h3>
+
+                <p>
+                    The examination room will open automatically
+                    when your scheduled examination begins.
+                </p>
+
+                <button class="action">
+                    Enter Examination
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
 
 <script>
 
-/* ============================================================
+/* =========================================================
    SUPABASE CONFIGURATION
-   ============================================================ */
+   ========================================================= */
 
 const SUPABASE_URL =
-"https://nchopcxhbggydnzyrhtf.supabase.co";
+    "https://nchopcxhbggydnzyrhtf.supabase.co";
 
-const SUPABASE_KEY =
-"sb_publishable_Dw3tmVPtZ5cxG9aBHIPBnQ_WiJOqeCF";
+const SUPABASE_ANON_KEY =
+    "sb_publishable_Dw3tmVPtZ5cxg9aBHIPBnQ_WiJOqeCF";
 
-const { createClient } =
-supabase;
-
-const db =
-createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-);
+const supabaseClient =
+    window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_ANON_KEY
+    );
 
 
-/* ============================================================
-   GLOBAL VARIABLES
-   ============================================================ */
+/* =========================================================
+   CURRENT ROLE
+   ========================================================= */
 
 let selectedRole = null;
-let currentUser = null;
-let currentProfile = null;
-let currentExam = null;
-let currentAttempt = null;
-let timerInterval = null;
 
 
-/* ============================================================
-   PAGE CONTROL
-   ============================================================ */
+/* =========================================================
+   OPEN LOGIN
+   ========================================================= */
 
-function hideAllPages(){
-
-    document
-    .querySelectorAll(
-        "#homePage,#loginPage,#signupPage,#adminPage,#lecturerPage,#studentPage,#examPage"
-    )
-    .forEach(page => {
-        page.classList.add("hidden");
-    });
-
-}
-
-function showHome(){
-
-    hideAllPages();
-
-    document
-    .getElementById("homePage")
-    .classList.remove("hidden");
-
-}
-
-function showLogin(role){
+function openLogin(role) {
 
     selectedRole = role;
 
-    hideAllPages();
-
-    document
-    .getElementById("loginPage")
-    .classList.remove("hidden");
-
-    document
-    .getElementById("loginTitle")
-    .textContent =
-        role.charAt(0).toUpperCase() +
-        role.slice(1) +
-        " Login";
-
-    document
-    .getElementById("loginEmail")
-    .value = "";
-
-    document
-    .getElementById("loginPassword")
-    .value = "";
-
-    document
-    .getElementById("loginMessage")
-    .innerHTML = "";
-
-}
-
-function showSignup(){
-
-    hideAllPages();
-
-    document
-    .getElementById("signupPage")
-    .classList.remove("hidden");
-
-}
-
-
-/* ============================================================
-   MESSAGES
-   ============================================================ */
-
-function message(element, text, type="info"){
-
-    const el =
-        document.getElementById(element);
-
-    if(!el) return;
-
-    el.innerHTML =
-        `<div class="notice notice-${type}">
-            ${escapeHtml(text)}
-        </div>`;
-
-}
-
-function escapeHtml(text){
-
-    if(text === null || text === undefined)
-        return "";
-
-    return String(text)
-        .replace(/&/g,"&amp;")
-        .replace(/</g,"&lt;")
-        .replace(/>/g,"&gt;")
-        .replace(/"/g,"&quot;")
-        .replace(/'/g,"&#039;");
-}
-
-
-/* ============================================================
-   SIGN UP
-   ============================================================ */
-
-async function signup(){
-
-    const name =
-        document.getElementById("signupName").value.trim();
-
-    const email =
-        document.getElementById("signupEmail").value.trim();
-
-    const password =
-        document.getElementById("signupPassword").value;
-
-    const role =
-        document.getElementById("signupRole").value;
-
-    if(!name || !email || !password){
-
-        message(
-            "signupMessage",
-            "Please complete all fields.",
-            "error"
-        );
-
-        return;
-    }
-
-    if(password.length < 6){
-
-        message(
-            "signupMessage",
-            "Password must contain at least 6 characters.",
-            "error"
-        );
-
-        return;
-    }
-
-    message(
-        "signupMessage",
-        "Creating your account...",
-        "info"
-    );
-
-    try{
-
-        const {data,error} =
-            await db.auth.signUp({
-
-                email:email,
-
-                password:password,
-
-                options:{
-                    data:{
-                        full_name:name,
-                        role:role
-                    }
-                }
-
-            });
-
-        if(error)
-            throw error;
-
-        /*
-         * Attempt to create the application profile.
-         */
-
-        if(data.user){
-
-            const {error:profileError} =
-                await db
-                .from("profiles")
-                .insert({
-
-                    id:data.user.id,
-
-                    full_name:name,
-
-                    email:email,
-
-                    role:role,
-
-                    status:"active"
-
-                });
-
-            if(profileError){
-
-                console.log(
-                    "Profile creation:",
-                    profileError.message
-                );
-
-            }
-
-        }
-
-        message(
-            "signupMessage",
-            "Account created successfully. You can now log in.",
-            "success"
-        );
-
-        setTimeout(
-            () => showLogin(role),
-            1200
-        );
-
-    }catch(error){
-
-        message(
-            "signupMessage",
-            error.message,
-            "error"
-        );
-
-    }
-
-}
-
-
-/* ============================================================
-   LOGIN
-   ============================================================ */
-
-async function login(){
-
-    const email =
-        document.getElementById("loginEmail").value.trim();
-
-    const password =
-        document.getElementById("loginPassword").value;
-
-    if(!email || !password){
-
-        message(
-            "loginMessage",
-            "Enter your email and password.",
-            "error"
-        );
-
-        return;
-    }
-
-    message(
-        "loginMessage",
-        "Signing in...",
-        "info"
-    );
-
-    try{
-
-        const {data,error} =
-            await db.auth.signInWithPassword({
-
-                email:email,
-
-                password:password
-
-            });
-
-        if(error)
-            throw error;
-
-        currentUser =
-            data.user;
-
-        /*
-         * Load profile.
-         */
-
-        const {data:profile,error:profileError} =
-            await db
-            .from("profiles")
-            .select("*")
-            .eq("id",currentUser.id)
-            .maybeSingle();
-
-        if(profileError)
-            throw profileError;
-
-        currentProfile =
-            profile;
-
-        if(!currentProfile){
-
-            message(
-                "loginMessage",
-                "Your account profile has not been created yet. Please contact the administrator.",
-                "error"
-            );
-
-            return;
-        }
-
-        if(currentProfile.status === "suspended"){
-
-            await db.auth.signOut();
-
-            message(
-                "loginMessage",
-                "This account has been suspended.",
-                "error"
-            );
-
-            return;
-        }
-
-        /*
-         * Make sure the selected login matches
-         * the actual account role.
-         */
-
-        if(
-            selectedRole &&
-            currentProfile.role !== selectedRole
-        ){
-
-            await db.auth.signOut();
-
-            message(
-                "loginMessage",
-                "This account does not belong to the selected portal.",
-                "error"
-            );
-
-            return;
-        }
-
-        openDashboard();
-
-    }catch(error){
-
-        message(
-            "loginMessage",
-            error.message,
-            "error"
-        );
-
-    }
-
-}
-
-
-/* ============================================================
-   OPEN DASHBOARD
-   ============================================================ */
-
-function openDashboard(){
-
-    hideAllPages();
-
-    if(currentProfile.role === "admin"){
-
-        document
-        .getElementById("adminPage")
-        .classList.remove("hidden");
-
-        document
-        .getElementById("adminUser")
-        .textContent =
-            currentProfile.full_name +
-            " • " +
-            currentProfile.email;
-
-        loadAdminDashboard();
-
-    }
-
-    else if(currentProfile.role === "lecturer"){
-
-        document
-        .getElementById("lecturerPage")
-        .classList.remove("hidden");
-
-        document
-        .getElementById("lecturerUser")
-        .textContent =
-            currentProfile.full_name +
-            " • " +
-            currentProfile.email;
-
-        loadLecturerDashboard();
-
-    }
-
-    else if(currentProfile.role === "student"){
-
-        document
-        .getElementById("studentPage")
-        .classList.remove("hidden");
-
-        document
-        .getElementById("studentUser")
-        .textContent =
-            currentProfile.full_name +
-            " • " +
-            currentProfile.email;
-
-        loadStudentDashboard();
-
-    }
-
-}
-
-
-/* ============================================================
-   ADMIN DASHBOARD
-   ============================================================ */
-
-async function loadAdminDashboard(){
-
-    try{
-
-        const {data:exams,error} =
-            await db
-            .from("exams")
-            .select("*")
-            .order("start_time",{ascending:true});
-
-        if(error)
-            throw error;
-
-        document
-        .getElementById("adminExamCount")
-        .textContent =
-            exams ? exams.length : 0;
-
-        const {data:students} =
-            await db
-            .from("profiles")
-            .select("id")
-            .eq("role","student");
-
-        document
-        .getElementById("adminStudentCount")
-        .textContent =
-            students ? students.length : 0;
-
-        renderExams(
-            "adminExams",
-            exams || [],
-            "admin"
-        );
-
-    }catch(error){
-
-        message(
-            "adminMessage",
-            error.message,
-            "error"
-        );
-
-    }
-
-}
-
-
-/* ============================================================
-   LECTURER DASHBOARD
-   ============================================================ */
-
-async function loadLecturerDashboard(){
-
-    try{
-
-        const {data:exams,error} =
-            await db
-            .from("exams")
-            .select("*")
-            .eq("created_by",currentUser.id)
-            .order("start_time",{ascending:true});
-
-        if(error)
-            throw error;
-
-        renderExams(
-            "lecturerExams",
-            exams || [],
-            "lecturer"
-        );
-
-    }catch(error){
-
-        message(
-            "lecturerMessage",
-            error.message,
-            "error"
-        );
-
-    }
-
-}
-
-
-/* ============================================================
-   STUDENT DASHBOARD
-   ============================================================ */
-
-async function loadStudentDashboard(){
-
-    try{
-
-        const {data:registrations,error} =
-            await db
-            .from("exam_students")
-            .select("exam_id,approved,suspended")
-            .eq("student_id",currentUser.id);
-
-        if(error)
-            throw error;
-
-        if(!registrations || registrations.length === 0){
-
-            document
-            .getElementById("studentExams")
-            .innerHTML =
-                `<div class="notice notice-info">
-                    No examinations have been assigned to your account yet.
-                </div>`;
-
-            return;
-        }
-
-        const ids =
-            registrations.map(x => x.exam_id);
-
-        const {data:exams,error:examError} =
-            await db
-            .from("exams")
-            .select("*")
-            .in("id",ids)
-            .order("start_time",{ascending:true});
-
-        if(examError)
-            throw examError;
-
-        renderStudentExams(
-            exams || [],
-            registrations
-        );
-
-    }catch(error){
-
-        message(
-            "studentMessage",
-            error.message,
-            "error"
-        );
-
-    }
-
-}
-
-
-/* ============================================================
-   RENDER EXAMS
-   ============================================================ */
-
-function renderExams(elementId,exams,role){
-
-    const container =
-        document.getElementById(elementId);
-
-    if(!exams.length){
-
-        container.innerHTML =
-            `<div class="notice notice-info">
-                No examinations have been created yet.
-            </div>`;
-
-        return;
-    }
-
-    container.innerHTML =
-        exams.map(exam => {
-
-            const status =
-                getExamStatus(exam);
-
-            return `
-            <div class="exam-card">
-
-                <h3>${escapeHtml(exam.title)}</h3>
-
-                <span class="badge ${status.class}">
-                    ${status.text}
-                </span>
-
-                <p>
-                    <strong>Course:</strong>
-                    ${escapeHtml(exam.course)}
-                </p>
-
-                <p>
-                    <strong>Start:</strong>
-                    ${formatDate(exam.start_time)}
-                </p>
-
-                <p>
-                    <strong>End:</strong>
-                    ${formatDate(exam.end_time)}
-                </p>
-
-                <p>
-                    <strong>Duration:</strong>
-                    ${exam.duration_minutes} minutes
-                </p>
-
-                ${
-                    role === "lecturer"
-                    ?
-                    `<button
-                        style="margin-top:12px"
-                        onclick="manageQuestions('${exam.id}')">
-                        Manage Questions
-                    </button>`
-                    :
-                    ""
-                }
-
-            </div>
-            `;
-
-        })
-        .join("");
-
-}
-
-
-/* ============================================================
-   STUDENT EXAMS
-   ============================================================ */
-
-function renderStudentExams(exams,registrations){
-
-    const container =
-        document.getElementById("studentExams");
-
-    container.innerHTML =
-        exams.map(exam => {
-
-            const registration =
-                registrations.find(
-                    x => x.exam_id === exam.id
-                );
-
-            const status =
-                getExamStatus(exam);
-
-            let action = "";
-
-            if(registration.suspended){
-
-                action =
-                    `<button class="btn-red" disabled>
-                        ACCOUNT SUSPENDED
-                    </button>`;
-
-            }
-
-            else if(!registration.approved){
-
-                action =
-                    `<button class="btn-gray" disabled>
-                        WAITING FOR APPROVAL
-                    </button>`;
-
-            }
-
-            else if(status.state === "before"){
-
-                action =
-                    `<button class="btn-gray" disabled>
-                        EXAM NOT OPEN
-                    </button>`;
-
-            }
-
-            else if(status.state === "open"){
-
-                action =
-                    `<button class="btn-green"
-                        onclick="openExam('${exam.id}')">
-                        ENTER EXAMINATION
-                    </button>`;
-
-            }
-
-            else{
-
-                action =
-                    `<button class="btn-red" disabled>
-                        EXAM CLOSED
-                    </button>`;
-
-            }
-
-            return `
-            <div class="exam-card">
-
-                <h3>${escapeHtml(exam.title)}</h3>
-
-                <span class="badge ${status.class}">
-                    ${status.text}
-                </span>
-
-                <p>
-                    <strong>Course:</strong>
-                    ${escapeHtml(exam.course)}
-                </p>
-
-                <p>
-                    <strong>Starts:</strong>
-                    ${formatDate(exam.start_time)}
-                </p>
-
-                <p>
-                    <strong>Ends:</strong>
-                    ${formatDate(exam.end_time)}
-                </p>
-
-                <div style="margin-top:15px">
-                    ${action}
-                </div>
-
-            </div>
-            `;
-
-        })
-        .join("");
-
-}
-
-
-/* ============================================================
-   EXAM STATUS
-   ============================================================ */
-
-function getExamStatus(exam){
-
-    const now =
-        new Date();
-
-    const start =
-        new Date(exam.start_time);
-
-    const end =
-        new Date(exam.end_time);
-
-    if(now < start){
-
-        return {
-            state:"before",
-            text:"SCHEDULED",
-            class:"scheduled"
-        };
-
-    }
-
-    if(now >= start && now <= end){
-
-        return {
-            state:"open",
-            text:"OPEN",
-            class:"open"
-        };
-
-    }
-
-    return {
-        state:"closed",
-        text:"CLOSED",
-        class:"closed"
-    };
-
-}
-
-
-/* ============================================================
-   CREATE EXAM
-   ============================================================ */
-
-async function createExam(role){
-
-    const prefix =
-        role === "admin"
-        ? "admin"
-        : "lecturer";
+    const modal =
+        document.getElementById("loginModal");
 
     const title =
-        document
-        .getElementById(prefix+"ExamTitle")
-        .value.trim();
+        document.getElementById("loginTitle");
 
-    const course =
-        document
-        .getElementById(prefix+"ExamCourse")
-        .value.trim();
+    const subtitle =
+        document.getElementById("loginSubtitle");
 
-    const description =
-        document
-        .getElementById(prefix+"ExamDescription")
-        .value.trim();
+    const message =
+        document.getElementById("message");
 
-    const start =
-        document
-        .getElementById(prefix+"StartTime")
-        .value;
+    message.className = "message";
+    message.innerHTML = "";
 
-    const end =
-        document
-        .getElementById(prefix+"EndTime")
-        .value;
+    document.getElementById("email").value = "";
+    document.getElementById("password").value = "";
 
-    const duration =
-        Number(
-            document
-            .getElementById(prefix+"Duration")
-            .value
-        );
+    if (role === "admin") {
 
-    if(!title || !course || !start || !end){
+        title.innerHTML = "Administration Login";
 
-        message(
-            role === "admin"
-            ? "adminMessage"
-            : "lecturerMessage",
-            "Please complete the examination details.",
-            "error"
-        );
+        subtitle.innerHTML =
+            "Sign in to manage the examination center.";
 
-        return;
     }
 
-    if(new Date(end) <= new Date(start)){
+    if (role === "lecturer") {
 
-        message(
-            role === "admin"
-            ? "adminMessage"
-            : "lecturerMessage",
-            "The end time must be after the start time.",
-            "error"
-        );
+        title.innerHTML = "Lecturer Login";
 
-        return;
+        subtitle.innerHTML =
+            "Sign in to prepare and manage examinations.";
+
     }
 
-    try{
+    if (role === "student") {
 
-        const {data,error} =
-            await db
-            .from("exams")
-            .insert({
+        title.innerHTML = "Student Login";
 
-                title:title,
+        subtitle.innerHTML =
+            "Sign in to access your examinations.";
 
-                course:course,
+    }
 
-                description:description,
+    modal.classList.add("show");
 
-                start_time:new Date(start).toISOString(),
+}
 
-                end_time:new Date(end).toISOString(),
 
-                duration_minutes:duration || 60,
+/* =========================================================
+   CLOSE LOGIN
+   ========================================================= */
 
-                status:"scheduled",
+function closeLogin() {
 
-                created_by:currentUser.id
+    document
+        .getElementById("loginModal")
+        .classList.remove("show");
 
-            })
-            .select()
-            .single();
+}
 
-        if(error)
+
+/* =========================================================
+   SHOW MESSAGE
+   ========================================================= */
+
+function showMessage(text, type) {
+
+    const message =
+        document.getElementById("message");
+
+    message.innerHTML = text;
+
+    message.className =
+        "message " + type;
+
+}
+
+
+/* =========================================================
+   LOGIN
+   ========================================================= */
+
+document
+.getElementById("loginForm")
+.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const email =
+        document.getElementById("email").value.trim();
+
+    const password =
+        document.getElementById("password").value;
+
+    const loginButton =
+        document.getElementById("loginButton");
+
+    const loading =
+        document.getElementById("loading");
+
+    loginButton.disabled = true;
+
+    loading.style.display = "block";
+
+    showMessage("", "success");
+
+    try {
+
+        const {
+            data,
+            error
+        } = await supabaseClient.auth.signInWithPassword({
+            email: email,
+            password: password
+        });
+
+        if (error) {
             throw error;
+        }
 
-        message(
-            role === "admin"
-            ? "adminMessage"
-            : "lecturerMessage",
-            "Examination created successfully.",
+        if (!data.user) {
+            throw new Error(
+                "Login failed. No user account was returned."
+            );
+        }
+
+        showMessage(
+            "Login successful. Opening your dashboard...",
             "success"
         );
 
-        document
-        .getElementById(prefix+"ExamTitle")
-        .value = "";
+        setTimeout(function() {
 
-        document
-        .getElementById(prefix+"ExamCourse")
-        .value = "";
+            closeLogin();
 
-        document
-        .getElementById(prefix+"ExamDescription")
-        .value = "";
+            openDashboard(selectedRole);
 
-        if(role === "admin")
-            loadAdminDashboard();
-        else
-            loadLecturerDashboard();
+        }, 500);
 
-    }catch(error){
+    } catch (error) {
 
-        message(
-            role === "admin"
-            ? "adminMessage"
-            : "lecturerMessage",
-            error.message,
+        console.error(error);
+
+        showMessage(
+            error.message ||
+            "Unable to login. Please check your email and password.",
             "error"
         );
+
+    } finally {
+
+        loginButton.disabled = false;
+
+        loading.style.display = "none";
+
+    }
+
+});
+
+
+/* =========================================================
+   OPEN DASHBOARD
+   ========================================================= */
+
+function openDashboard(role) {
+
+    document
+        .getElementById("homePage")
+        .classList.add("hidden");
+
+    document
+        .getElementById("adminDashboard")
+        .classList.remove("active");
+
+    document
+        .getElementById("lecturerDashboard")
+        .classList.remove("active");
+
+    document
+        .getElementById("studentDashboard")
+        .classList.remove("active");
+
+    if (role === "admin") {
+
+        document
+            .getElementById("adminDashboard")
+            .classList.add("active");
+
+    }
+
+    if (role === "lecturer") {
+
+        document
+            .getElementById("lecturerDashboard")
+            .classList.add("active");
+
+    }
+
+    if (role === "student") {
+
+        document
+            .getElementById("studentDashboard")
+            .classList.add("active");
 
     }
 
 }
 
 
-/* ============================================================
-   MANAGE QUESTIONS
-   ============================================================ */
+/* =========================================================
+   LOGOUT
+   ========================================================= */
 
-async function manageQuestions(examId){
+async function logout() {
 
-    const {data:exam,error} =
-        await db
-        .from("exams")
-        .select("*")
-        .eq("id",examId)
-        .single();
+    try {
 
-    if(error){
+        await supabaseClient.auth.signOut();
 
-        message(
-            "lecturerMessage",
-            error.message,
-            "error"
-        );
+    } catch (error) {
 
-        return;
-    }
-
-    const questionText =
-        prompt(
-            "Enter examination question:"
-        );
-
-    if(!questionText)
-        return;
-
-    const type =
-        prompt(
-            "Question type: multiple_choice / true_false / short_answer",
-            "multiple_choice"
-        ) || "multiple_choice";
-
-    let a = null;
-    let b = null;
-    let c = null;
-    let d = null;
-    let correct = null;
-
-    if(type === "multiple_choice"){
-
-        a = prompt("Option A:");
-        b = prompt("Option B:");
-        c = prompt("Option C:");
-        d = prompt("Option D:");
-
-        correct =
-            prompt(
-                "Correct answer (A/B/C/D):"
-            );
+        console.error(error);
 
     }
 
-    else if(type === "true_false"){
+    document
+        .getElementById("adminDashboard")
+        .classList.remove("active");
 
-        correct =
-            prompt(
-                "Correct answer (TRUE/FALSE):"
-            );
+    document
+        .getElementById("lecturerDashboard")
+        .classList.remove("active");
 
-    }
+    document
+        .getElementById("studentDashboard")
+        .classList.remove("active");
 
-    const {data:existing} =
-        await db
-        .from("questions")
-        .select("question_number")
-        .eq("exam_id",examId);
-
-    const number =
-        existing && existing.length
-        ? Math.max(
-            ...existing.map(
-                q => q.question_number
-            )
-        ) + 1
-        : 1;
-
-    const {error} =
-        await db
-        .from("questions")
-        .insert({
-
-            exam_id:examId,
-
-            question_number:number,
-
-            question_text:questionText,
-
-            question_type:type,
-
-            option_a:a,
-
-            option_b:b,
-
-            option_c:c,
-
-            option_d:d,
-
-            correct_answer:correct,
-
-            marks:1
-
-        });
-
-    if(error){
-
-        message(
-            "lecturerMessage",
-            error.message,
-            "error"
-        );
-
-        return;
-    }
-
-    message(
-        "lecturerMessage",
-        "Question added successfully.",
-        "success"
-    );
-
-}
-
-
-/* ============================================================
-   OPEN EXAM
-   ============================================================ */
-
-async function openExam(examId){
-
-    try{
-
-        const {data:exam,error} =
-            await db
-            .from("exams")
-            .select("*")
-            .eq("id",examId)
-            .single();
-
-        if(error)
-            throw error;
-
-        const status =
-            getExamStatus(exam);
-
-        if(status.state !== "open"){
-
-            message(
-                "studentMessage",
-                "This examination is not currently open.",
-                "error"
-            );
-
-            return;
-        }
-
-        /*
-         * Check registration.
-         */
-
-        const {data:registration,error:registrationError} =
-            await db
-            .from("exam_students")
-            .select("*")
-            .eq("exam_id",examId)
-            .eq("student_id",currentUser.id)
-            .single();
-
-        if(registrationError)
-            throw registrationError;
-
-        if(!registration.approved){
-
-            message(
-                "studentMessage",
-                "You have not yet been approved for this examination.",
-                "error"
-            );
-
-            return;
-        }
-
-        if(registration.suspended){
-
-            message(
-                "studentMessage",
-                "You are suspended from this examination.",
-                "error"
-            );
-
-            return;
-        }
-
-        /*
-         * Find existing attempt.
-         */
-
-        let {data:attempt} =
-            await db
-            .from("exam_attempts")
-            .select("*")
-            .eq("exam_id",examId)
-            .eq("student_id",currentUser.id)
-            .maybeSingle();
-
-        /*
-         * Create attempt if necessary.
-         */
-
-        if(!attempt){
-
-            const {data:newAttempt,error:attemptError} =
-                await db
-                .from("exam_attempts")
-                .insert({
-
-                    exam_id:examId,
-
-                    student_id:currentUser.id,
-
-                    started_at:new Date().toISOString(),
-
-                    status:"in_progress"
-
-                })
-                .select()
-                .single();
-
-            if(attemptError)
-                throw attemptError;
-
-            attempt =
-                newAttempt;
-
-        }
-
-        if(attempt.status === "submitted"){
-
-            message(
-                "studentMessage",
-                "You have already submitted this examination.",
-                "error"
-            );
-
-            return;
-        }
-
-        currentExam =
-            exam;
-
-        currentAttempt =
-            attempt;
-
-        await loadExamQuestions();
-
-        hideAllPages();
-
-        document
-        .getElementById("examPage")
+    document
+        .getElementById("homePage")
         .classList.remove("hidden");
 
-        document
-        .getElementById("examTitle")
-        .textContent =
-            exam.title;
-
-        document
-        .getElementById("examCourse")
-        .textContent =
-            exam.course;
-
-        startTimer();
-
-    }catch(error){
-
-        message(
-            "studentMessage",
-            error.message,
-            "error"
-        );
-
-    }
-
 }
 
 
-/* ============================================================
-   LOAD QUESTIONS
-   ============================================================ */
+/* =========================================================
+   CHECK EXISTING LOGIN SESSION
+   ========================================================= */
 
-async function loadExamQuestions(){
+async function checkSession() {
 
-    const {data:questions,error} =
-        await db
-        .from("questions")
-        .select("*")
-        .eq("exam_id",currentExam.id)
-        .order("question_number",{ascending:true});
+    try {
 
-    if(error)
-        throw error;
+        const {
+            data
+        } = await supabaseClient.auth.getSession();
 
-    const {data:answers} =
-        await db
-        .from("answers")
-        .select("*")
-        .eq("attempt_id",currentAttempt.id);
+        if (data.session) {
 
-    const answerMap = {};
+            /*
+             We intentionally do not automatically
+             guess a user's role here.
 
-    (answers || []).forEach(answer => {
+             Role management will be connected to
+             the database in the next stage.
+            */
 
-        answerMap[answer.question_id] =
-            answer.answer_text;
-
-    });
-
-    const container =
-        document.getElementById("examQuestions");
-
-    if(!questions || !questions.length){
-
-        container.innerHTML =
-            `<div class="notice notice-error">
-                No questions have been added to this examination yet.
-                Please contact the lecturer.
-            </div>`;
-
-        return;
-    }
-
-    container.innerHTML =
-        questions.map(question => {
-
-            let answerHTML = "";
-
-            const saved =
-                answerMap[question.id] || "";
-
-            if(question.question_type === "multiple_choice"){
-
-                answerHTML = `
-
-                    <label class="option">
-                        <input
-                            type="radio"
-                            name="q_${question.id}"
-                            value="A"
-                            ${saved==="A" ? "checked" : ""}
-                            onchange="saveAnswer('${question.id}','A')">
-                        A. ${escapeHtml(question.option_a)}
-                    </label>
-
-                    <label class="option">
-                        <input
-                            type="radio"
-                            name="q_${question.id}"
-                            value="B"
-                            ${saved==="B" ? "checked" : ""}
-                            onchange="saveAnswer('${question.id}','B')">
-                        B. ${escapeHtml(question.option_b)}
-                    </label>
-
-                    <label class="option">
-                        <input
-                            type="radio"
-                            name="q_${question.id}"
-                            value="C"
-                            ${saved==="C" ? "checked" : ""}
-                            onchange="saveAnswer('${question.id}','C')">
-                        C. ${escapeHtml(question.option_c)}
-                    </label>
-
-                    <label class="option">
-                        <input
-                            type="radio"
-                            name="q_${question.id}"
-                            value="D"
-                            ${saved==="D" ? "checked" : ""}
-                            onchange="saveAnswer('${question.id}','D')">
-                        D. ${escapeHtml(question.option_d)}
-                    </label>
-
-                `;
-
-            }
-
-            else if(question.question_type === "true_false"){
-
-                answerHTML = `
-
-                    <label class="option">
-                        <input
-                            type="radio"
-                            name="q_${question.id}"
-                            value="TRUE"
-                            ${saved==="TRUE" ? "checked" : ""}
-                            onchange="saveAnswer('${question.id}','TRUE')">
-                        TRUE
-                    </label>
-
-                    <label class="option">
-                        <input
-                            type="radio"
-                            name="q_${question.id}"
-                            value="FALSE"
-                            ${saved==="FALSE" ? "checked" : ""}
-                            onchange="saveAnswer('${question.id}','FALSE')">
-                        FALSE
-                    </label>
-
-                `;
-
-            }
-
-            else{
-
-                answerHTML = `
-                    <textarea
-                        id="answer_${question.id}"
-                        placeholder="Enter your answer here..."
-                        onchange="saveAnswer('${question.id}',this.value)"
-                    >${escapeHtml(saved)}</textarea>
-                `;
-
-            }
-
-            return `
-
-                <div class="question">
-
-                    <h3>
-                        Question ${question.question_number}
-                        (${question.marks} mark${question.marks==1?"":"s"})
-                    </h3>
-
-                    <p style="margin-bottom:18px;line-height:1.6">
-                        ${escapeHtml(question.question_text)}
-                    </p>
-
-                    ${answerHTML}
-
-                </div>
-
-            `;
-
-        })
-        .join("");
-
-}
-
-
-/* ============================================================
-   SAVE ANSWER
-   ============================================================ */
-
-async function saveAnswer(questionId,answer){
-
-    try{
-
-        const {error} =
-            await db
-            .from("answers")
-            .upsert({
-
-                attempt_id:currentAttempt.id,
-
-                question_id:questionId,
-
-                answer_text:answer,
-
-                saved_at:new Date().toISOString()
-
-            },{
-                onConflict:"attempt_id,question_id"
-            });
-
-        if(error)
             console.log(
-                "Answer save error:",
-                error.message
+                "Existing Supabase session detected."
             );
-
-    }catch(error){
-
-        console.log(error);
-
-    }
-
-}
-
-
-/* ============================================================
-   EXAM TIMER
-   ============================================================ */
-
-function startTimer(){
-
-    clearInterval(timerInterval);
-
-    function updateTimer(){
-
-        if(!currentExam)
-            return;
-
-        const now =
-            new Date();
-
-        const end =
-            new Date(currentExam.end_time);
-
-        const difference =
-            end - now;
-
-        if(difference <= 0){
-
-            document
-            .getElementById("examTimer")
-            .textContent =
-                "TIME EXPIRED";
-
-            clearInterval(timerInterval);
-
-            autoSubmitExam();
-
-            return;
-        }
-
-        const totalSeconds =
-            Math.floor(
-                difference / 1000
-            );
-
-        const hours =
-            Math.floor(
-                totalSeconds / 3600
-            );
-
-        const minutes =
-            Math.floor(
-                (totalSeconds % 3600) / 60
-            );
-
-        const seconds =
-            totalSeconds % 60;
-
-        document
-        .getElementById("examTimer")
-        .textContent =
-            String(hours).padStart(2,"0") +
-            ":" +
-            String(minutes).padStart(2,"0") +
-            ":" +
-            String(seconds).padStart(2,"0");
-
-    }
-
-    updateTimer();
-
-    timerInterval =
-        setInterval(
-            updateTimer,
-            1000
-        );
-
-}
-
-
-/* ============================================================
-   SUBMIT EXAM
-   ============================================================ */
-
-async function submitExam(){
-
-    const confirmed =
-        confirm(
-            "Are you sure you want to submit your examination?"
-        );
-
-    if(!confirmed)
-        return;
-
-    try{
-
-        const {error} =
-            await db
-            .from("exam_attempts")
-            .update({
-
-                submitted_at:
-                    new Date().toISOString(),
-
-                status:
-                    "submitted"
-
-            })
-            .eq("id",currentAttempt.id);
-
-        if(error)
-            throw error;
-
-        clearInterval(timerInterval);
-
-        alert(
-            "Your examination has been submitted successfully."
-        );
-
-        currentExam = null;
-
-        currentAttempt = null;
-
-        openDashboard();
-
-    }catch(error){
-
-        message(
-            "examMessage",
-            error.message,
-            "error"
-        );
-
-    }
-
-}
-
-
-/* ============================================================
-   AUTO SUBMIT
-   ============================================================ */
-
-async function autoSubmitExam(){
-
-    if(!currentAttempt)
-        return;
-
-    try{
-
-        await db
-        .from("exam_attempts")
-        .update({
-
-            submitted_at:
-                new Date().toISOString(),
-
-            status:
-                "submitted"
-
-        })
-        .eq(
-            "id",
-            currentAttempt.id
-        );
-
-        alert(
-            "The examination time has ended. Your examination has been submitted."
-        );
-
-        currentExam = null;
-
-        currentAttempt = null;
-
-        openDashboard();
-
-    }catch(error){
-
-        console.log(error);
-
-    }
-
-}
-
-
-/* ============================================================
-   LEAVE EXAM
-   ============================================================ */
-
-function leaveExam(){
-
-    const confirmLeave =
-        confirm(
-            "Leave the examination room? Your saved answers will remain."
-        );
-
-    if(!confirmLeave)
-        return;
-
-    clearInterval(timerInterval);
-
-    openDashboard();
-
-}
-
-
-/* ============================================================
-   LOGOUT
-   ============================================================ */
-
-async function logout(){
-
-    clearInterval(timerInterval);
-
-    await db.auth.signOut();
-
-    currentUser = null;
-
-    currentProfile = null;
-
-    currentExam = null;
-
-    currentAttempt = null;
-
-    showHome();
-
-}
-
-
-/* ============================================================
-   FORMAT DATE
-   ============================================================ */
-
-function formatDate(value){
-
-    if(!value)
-        return "Not set";
-
-    return new Date(value)
-        .toLocaleString(
-            undefined,
-            {
-                dateStyle:"medium",
-                timeStyle:"short"
-            }
-        );
-
-}
-
-
-/* ============================================================
-   AUTH SESSION CHECK
-   ============================================================ */
-
-async function checkSession(){
-
-    try{
-
-        const {data} =
-            await db.auth.getSession();
-
-        if(data.session){
-
-            currentUser =
-                data.session.user;
-
-            const {data:profile} =
-                await db
-                .from("profiles")
-                .select("*")
-                .eq("id",currentUser.id)
-                .maybeSingle();
-
-            if(profile){
-
-                currentProfile =
-                    profile;
-
-                openDashboard();
-
-            }
 
         }
 
-    }catch(error){
+    } catch (error) {
 
-        console.log(error);
+        console.error(
+            "Session check failed:",
+            error
+        );
 
     }
 
 }
 
 
-/* ============================================================
-   REFRESH STUDENT EXAMS
-   ============================================================ */
-
-setInterval(
-    async function(){
-
-        if(
-            currentProfile &&
-            currentProfile.role === "student" &&
-            !document
-            .getElementById("studentPage")
-            .classList.contains("hidden")
-        ){
-
-            await loadStudentDashboard();
-
-        }
-
-    },
-    30000
-);
-
-
-/* ============================================================
-   INITIALIZE
-   ============================================================ */
+/* =========================================================
+   START
+   ========================================================= */
 
 checkSession();
 
