@@ -4,401 +4,359 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0f172a">
-
 <title>E-Campus Examination Center</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-*{
-    box-sizing:border-box;
-    margin:0;
-    padding:0;
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
-body{
-    font-family:Arial,Helvetica,sans-serif;
-    background:#eef2f7;
-    color:#172033;
-    min-height:100vh;
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #eef2f7;
+    color: #172033;
+    min-height: 100vh;
 }
 
-button{
-    border:0;
-    cursor:pointer;
-    font-family:inherit;
+header {
+    background: #0f172a;
+    color: white;
+    padding: 24px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
 }
 
-.hidden{
-    display:none !important;
+.logo {
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1.1;
 }
 
-/* HEADER */
-
-header{
-    background:#0f172a;
-    color:white;
-    padding:22px 20px;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:20px;
+.logo span {
+    color: #3b82f6;
 }
 
-.logo{
-    font-size:27px;
-    font-weight:800;
-    line-height:1.15;
+.status {
+    background: #064e3b;
+    color: #a7f3d0;
+    padding: 12px 18px;
+    border-radius: 35px;
+    font-size: 16px;
+    white-space: nowrap;
 }
 
-.logo span{
-    color:#3b82f6;
+.status-dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    background: #4ade80;
+    border-radius: 50%;
+    margin-right: 7px;
 }
 
-.status{
-    background:#064e3b;
-    color:#a7f3d0;
-    padding:12px 18px;
-    border-radius:35px;
-    font-size:15px;
-    white-space:nowrap;
+.hero {
+    text-align: center;
+    padding: 55px 20px 30px;
 }
 
-.status-dot{
-    display:inline-block;
-    width:9px;
-    height:9px;
-    background:#4ade80;
-    border-radius:50%;
-    margin-right:7px;
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
 }
 
-/* HERO */
-
-.hero{
-    text-align:center;
-    padding:55px 20px 35px;
+.hero p {
+    max-width: 850px;
+    margin: auto;
+    color: #64748b;
+    font-size: 21px;
+    line-height: 1.7;
 }
 
-.hero h1{
-    font-size:48px;
-    margin-bottom:20px;
+.roles {
+    width: min(1050px, 94%);
+    margin: 30px auto 60px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
 }
 
-.hero p{
-    max-width:850px;
-    margin:auto;
-    color:#64748b;
-    font-size:21px;
-    line-height:1.7;
+.role-card {
+    background: white;
+    border-radius: 28px;
+    padding: 45px 28px;
+    text-align: center;
+    box-shadow: 0 12px 35px rgba(15, 23, 42, 0.08);
+    transition: 0.2s;
 }
 
-/* ROLES */
-
-.roles{
-    width:min(1050px,94%);
-    margin:30px auto 60px;
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:28px;
+.role-card:hover {
+    transform: translateY(-4px);
 }
 
-.role-card{
-    background:white;
-    border-radius:28px;
-    padding:45px 28px;
-    text-align:center;
-    box-shadow:0 12px 35px rgba(15,23,42,.08);
+.icon {
+    font-size: 65px;
+    margin-bottom: 20px;
 }
 
-.icon{
-    font-size:62px;
-    margin-bottom:20px;
+.role-card h2 {
+    font-size: 30px;
+    margin-bottom: 15px;
 }
 
-.role-card h2{
-    font-size:30px;
-    margin-bottom:15px;
+.role-card p {
+    color: #64748b;
+    font-size: 17px;
+    line-height: 1.6;
+    min-height: 80px;
 }
 
-.role-card p{
-    color:#64748b;
-    font-size:17px;
-    line-height:1.6;
-    min-height:80px;
+button {
+    border: none;
+    cursor: pointer;
+    font-size: 17px;
+    font-weight: 700;
+    padding: 15px 28px;
+    border-radius: 12px;
+    margin-top: 22px;
+    transition: 0.2s;
 }
 
-.role-btn{
-    color:white;
-    font-size:17px;
-    font-weight:700;
-    padding:15px 28px;
-    border-radius:12px;
-    margin-top:22px;
-    width:100%;
+button:hover {
+    transform: translateY(-2px);
 }
 
-.admin-btn{
-    background:#172033;
+.admin-btn {
+    background: #172033;
+    color: white;
 }
 
-.lecturer-btn{
-    background:#2563eb;
+.lecturer-btn {
+    background: #2563eb;
+    color: white;
 }
 
-.student-btn{
-    background:#059669;
+.student-btn {
+    background: #059669;
+    color: white;
 }
 
-.role-btn:active{
-    transform:scale(.97);
+footer {
+    background: #0f172a;
+    color: #94a3b8;
+    text-align: center;
+    padding: 25px;
 }
 
-/* FOOTER */
+/* LOGIN MODAL */
 
-footer{
-    background:#0f172a;
-    color:#94a3b8;
-    text-align:center;
-    padding:25px;
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.75);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 1000;
 }
 
-/* MODAL */
-
-.modal{
-    position:fixed;
-    inset:0;
-    background:rgba(2,6,23,.82);
-    display:none;
-    align-items:center;
-    justify-content:center;
-    padding:20px;
-    z-index:9999;
+.modal.show {
+    display: flex;
 }
 
-.modal.show{
-    display:flex !important;
+.login-box {
+    width: min(450px, 100%);
+    background: white;
+    border-radius: 25px;
+    padding: 35px;
+    box-shadow: 0 25px 80px rgba(0,0,0,0.3);
 }
 
-.login-box{
-    width:min(450px,100%);
-    background:white;
-    border-radius:25px;
-    padding:35px;
-    box-shadow:0 25px 80px rgba(0,0,0,.35);
+.login-box h2 {
+    font-size: 30px;
+    margin-bottom: 8px;
 }
 
-.login-box h2{
-    font-size:29px;
-    margin-bottom:8px;
+.login-subtitle {
+    color: #64748b;
+    margin-bottom: 25px;
 }
 
-.login-subtitle{
-    color:#64748b;
-    margin-bottom:25px;
-    line-height:1.5;
+label {
+    display: block;
+    font-weight: 700;
+    margin: 16px 0 8px;
 }
 
-.close-btn{
-    float:right;
-    background:#e2e8f0;
-    color:#172033;
-    width:40px;
-    height:40px;
-    border-radius:50%;
-    font-size:25px;
+input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 16px;
+    outline: none;
 }
 
-label{
-    display:block;
-    font-weight:700;
-    margin:16px 0 8px;
+input:focus {
+    border-color: #2563eb;
 }
 
-input{
-    width:100%;
-    padding:15px;
-    border:1px solid #cbd5e1;
-    border-radius:10px;
-    font-size:16px;
-    outline:none;
+.login-submit {
+    width: 100%;
+    background: #2563eb;
+    color: white;
+    margin-top: 25px;
 }
 
-input:focus{
-    border-color:#2563eb;
+.close-btn {
+    float: right;
+    background: #e2e8f0;
+    color: #172033;
+    padding: 8px 13px;
+    margin: 0;
+    border-radius: 50%;
 }
 
-.login-submit{
-    width:100%;
-    background:#2563eb;
-    color:white;
-    padding:15px;
-    border-radius:12px;
-    font-size:17px;
-    font-weight:700;
-    margin-top:25px;
+.message {
+    display: none;
+    padding: 13px;
+    border-radius: 10px;
+    margin-top: 15px;
+    line-height: 1.5;
 }
 
-.login-submit:disabled{
-    opacity:.6;
-    cursor:not-allowed;
+.message.error {
+    display: block;
+    background: #fee2e2;
+    color: #991b1b;
 }
 
-.message{
-    display:none;
-    padding:13px;
-    border-radius:10px;
-    margin-top:15px;
-    line-height:1.5;
+.message.success {
+    display: block;
+    background: #dcfce7;
+    color: #166534;
 }
 
-.message.error{
-    display:block;
-    background:#fee2e2;
-    color:#991b1b;
-}
-
-.message.success{
-    display:block;
-    background:#dcfce7;
-    color:#166534;
-}
-
-.loading{
-    display:none;
-    text-align:center;
-    margin-top:15px;
-    color:#2563eb;
-    font-weight:bold;
+.loading {
+    display: none;
+    text-align: center;
+    margin-top: 15px;
+    color: #2563eb;
+    font-weight: bold;
 }
 
 /* DASHBOARD */
 
-.dashboard{
-    display:none;
-    min-height:100vh;
-    background:#f1f5f9;
+.dashboard {
+    display: none;
+    min-height: 100vh;
+    background: #f1f5f9;
 }
 
-.dashboard.active{
-    display:block !important;
+.dashboard.active {
+    display: block;
 }
 
-.dashboard-header{
-    background:#0f172a;
-    color:white;
-    padding:18px 22px;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:15px;
+.dashboard-header {
+    background: #0f172a;
+    color: white;
+    padding: 18px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
-.dashboard-header h2{
-    font-size:22px;
+.dashboard-header h2 {
+    font-size: 23px;
 }
 
-.logout{
-    background:#dc2626;
-    color:white;
-    padding:10px 17px;
-    border-radius:10px;
-    font-weight:bold;
+.logout {
+    background: #dc2626;
+    color: white;
+    padding: 10px 17px;
+    margin: 0;
 }
 
-.dashboard-content{
-    width:min(1100px,94%);
-    margin:30px auto;
+.dashboard-content {
+    width: min(1100px, 94%);
+    margin: 30px auto;
 }
 
-.welcome{
-    background:white;
-    padding:28px;
-    border-radius:20px;
-    margin-bottom:25px;
+.welcome {
+    background: white;
+    padding: 28px;
+    border-radius: 20px;
+    margin-bottom: 25px;
 }
 
-.welcome h1{
-    margin-bottom:8px;
+.welcome h1 {
+    margin-bottom: 8px;
 }
 
-.welcome p{
-    color:#64748b;
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
 }
 
-.cards{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:20px;
+.dashboard-card {
+    background: white;
+    padding: 28px;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(15,23,42,0.06);
 }
 
-.dashboard-card{
-    background:white;
-    padding:28px;
-    border-radius:20px;
-    box-shadow:0 8px 25px rgba(15,23,42,.06);
+.dashboard-card h3 {
+    margin-bottom: 10px;
 }
 
-.dashboard-card h3{
-    margin-bottom:10px;
+.dashboard-card p {
+    color: #64748b;
+    line-height: 1.5;
 }
 
-.dashboard-card p{
-    color:#64748b;
-    line-height:1.5;
+.action {
+    background: #2563eb;
+    color: white;
+    width: 100%;
+    margin-top: 18px;
 }
 
-.action{
-    background:#2563eb;
-    color:white;
-    width:100%;
-    padding:14px;
-    border-radius:10px;
-    margin-top:18px;
-    font-weight:bold;
+.hidden {
+    display: none !important;
 }
 
-/* MOBILE */
-
-@media(max-width:800px){
-
-    header{
-        align-items:flex-start;
-    }
-
-    .logo{
-        font-size:22px;
-    }
-
-    .status{
-        font-size:13px;
-        padding:10px;
-    }
-
-    .hero{
-        padding-top:35px;
-    }
-
-    .hero h1{
-        font-size:38px;
-    }
-
-    .hero p{
-        font-size:18px;
-    }
-
+@media (max-width: 800px) {
     .roles,
-    .cards{
-        grid-template-columns:1fr;
+    .cards {
+        grid-template-columns: 1fr;
     }
 
-    .role-card{
-        padding:38px 25px;
+    .hero h1 {
+        font-size: 38px;
     }
 
-    .dashboard-header{
-        flex-direction:column;
-        align-items:flex-start;
+    .hero p {
+        font-size: 18px;
+    }
+
+    header {
+        align-items: flex-start;
+    }
+
+    .logo {
+        font-size: 23px;
+    }
+
+    .status {
+        font-size: 13px;
+        padding: 10px;
     }
 }
 </style>
@@ -406,14 +364,11 @@ input:focus{
 
 <body>
 
-<!-- =====================================================
-     HOME PAGE
-===================================================== -->
+<!-- MAIN HOME PAGE -->
 
 <div id="homePage">
 
 <header>
-
     <div class="logo">
         E-CAMPUS <span>EXAMINATION CENTER</span>
     </div>
@@ -422,12 +377,9 @@ input:focus{
         <span class="status-dot"></span>
         SYSTEM ONLINE
     </div>
-
 </header>
 
-
 <section class="hero">
-
     <h1>Online Examination Center</h1>
 
     <p>
@@ -435,16 +387,13 @@ input:focus{
         colleges, training institutions, professional bodies and
         independent examination providers.
     </p>
-
 </section>
-
 
 <section class="roles">
 
     <!-- ADMIN -->
 
     <div class="role-card">
-
         <div class="icon">🛡️</div>
 
         <h2>Administration</h2>
@@ -455,21 +404,15 @@ input:focus{
         </p>
 
         <button
-            type="button"
-            class="role-btn admin-btn"
+            class="admin-btn"
             onclick="openLogin('admin')">
-
             Admin Login
-
         </button>
-
     </div>
-
 
     <!-- LECTURER -->
 
     <div class="role-card">
-
         <div class="icon">👨‍🏫</div>
 
         <h2>Lecturer</h2>
@@ -480,21 +423,15 @@ input:focus{
         </p>
 
         <button
-            type="button"
-            class="role-btn lecturer-btn"
+            class="lecturer-btn"
             onclick="openLogin('lecturer')">
-
             Lecturer Login
-
         </button>
-
     </div>
-
 
     <!-- STUDENT -->
 
     <div class="role-card">
-
         <div class="icon">🎓</div>
 
         <h2>Student</h2>
@@ -505,59 +442,38 @@ input:focus{
         </p>
 
         <button
-            type="button"
-            class="role-btn student-btn"
+            class="student-btn"
             onclick="openLogin('student')">
-
             Student Login
-
         </button>
-
     </div>
 
 </section>
 
-
 <footer>
-
     E-Campus Examination Center © 2026
-
 </footer>
 
 </div>
 
 
-<!-- =====================================================
-     LOGIN MODAL
-===================================================== -->
+<!-- LOGIN MODAL -->
 
 <div id="loginModal" class="modal">
 
     <div class="login-box">
 
         <button
-            type="button"
             class="close-btn"
             onclick="closeLogin()">
-
             ×
-
         </button>
 
+        <h2 id="loginTitle">Login</h2>
 
-        <h2 id="loginTitle">
-            Login
-        </h2>
-
-
-        <p
-            class="login-subtitle"
-            id="loginSubtitle">
-
+        <p class="login-subtitle" id="loginSubtitle">
             Enter your examination center credentials.
-
         </p>
-
 
         <form id="loginForm">
 
@@ -572,7 +488,6 @@ input:focus{
                 required
                 autocomplete="email">
 
-
             <label for="password">
                 Password
             </label>
@@ -584,23 +499,18 @@ input:focus{
                 required
                 autocomplete="current-password">
 
-
             <button
                 type="submit"
                 class="login-submit"
                 id="loginButton">
-
                 Login
-
             </button>
 
         </form>
 
-
         <div id="loading" class="loading">
             Signing in...
         </div>
-
 
         <div id="message" class="message"></div>
 
@@ -609,37 +519,27 @@ input:focus{
 </div>
 
 
-<!-- =====================================================
-     ADMIN DASHBOARD
-===================================================== -->
+<!-- ADMIN DASHBOARD -->
 
 <div id="adminDashboard" class="dashboard">
 
     <div class="dashboard-header">
 
-        <h2>
-            🛡️ Examination Center — Administration
-        </h2>
+        <h2>🛡️ Examination Center — Administration</h2>
 
         <button
-            type="button"
             class="logout"
             onclick="logout()">
-
             Logout
-
         </button>
 
     </div>
-
 
     <div class="dashboard-content">
 
         <div class="welcome">
 
-            <h1>
-                Administration Dashboard
-            </h1>
+            <h1>Administration Dashboard</h1>
 
             <p>
                 Manage examination operations from this control center.
@@ -647,66 +547,39 @@ input:focus{
 
         </div>
 
-
         <div class="cards">
 
             <div class="dashboard-card">
-
                 <h3>📋 Examinations</h3>
-
                 <p>
                     Create, schedule, lock and unlock examinations.
                 </p>
 
-                <button
-                    type="button"
-                    class="action"
-                    onclick="comingSoon('Examination Management')">
-
+                <button class="action">
                     Manage Exams
-
                 </button>
-
             </div>
 
-
             <div class="dashboard-card">
-
                 <h3>👥 Students</h3>
-
                 <p>
                     View registered students and approve examination access.
                 </p>
 
-                <button
-                    type="button"
-                    class="action"
-                    onclick="comingSoon('Student Management')">
-
+                <button class="action">
                     Manage Students
-
                 </button>
-
             </div>
 
-
             <div class="dashboard-card">
-
                 <h3>🔐 Security</h3>
-
                 <p>
                     Monitor examination sessions and student access.
                 </p>
 
-                <button
-                    type="button"
-                    class="action"
-                    onclick="comingSoon('Security Center')">
-
+                <button class="action">
                     Security Center
-
                 </button>
-
             </div>
 
         </div>
@@ -716,37 +589,27 @@ input:focus{
 </div>
 
 
-<!-- =====================================================
-     LECTURER DASHBOARD
-===================================================== -->
+<!-- LECTURER DASHBOARD -->
 
 <div id="lecturerDashboard" class="dashboard">
 
     <div class="dashboard-header">
 
-        <h2>
-            👨‍🏫 Examination Center — Lecturer
-        </h2>
+        <h2>👨‍🏫 Examination Center — Lecturer</h2>
 
         <button
-            type="button"
             class="logout"
             onclick="logout()">
-
             Logout
-
         </button>
 
     </div>
-
 
     <div class="dashboard-content">
 
         <div class="welcome">
 
-            <h1>
-                Lecturer Dashboard
-            </h1>
+            <h1>Lecturer Dashboard</h1>
 
             <p>
                 Prepare and manage your examinations.
@@ -754,31 +617,21 @@ input:focus{
 
         </div>
 
-
         <div class="cards">
 
             <div class="dashboard-card">
-
                 <h3>📝 Create Examination</h3>
 
                 <p>
                     Create a new examination and add questions.
                 </p>
 
-                <button
-                    type="button"
-                    class="action"
-                    onclick="comingSoon('Create Examination')">
-
+                <button class="action">
                     Create Exam
-
                 </button>
-
             </div>
 
-
             <div class="dashboard-card">
-
                 <h3>🤖 AI Question Generator</h3>
 
                 <p>
@@ -786,35 +639,21 @@ input:focus{
                     and learning objectives.
                 </p>
 
-                <button
-                    type="button"
-                    class="action"
-                    onclick="comingSoon('AI Question Generator')">
-
+                <button class="action">
                     Generate Questions
-
                 </button>
-
             </div>
 
-
             <div class="dashboard-card">
-
                 <h3>📊 Examination Monitoring</h3>
 
                 <p>
                     Monitor students during an active examination.
                 </p>
 
-                <button
-                    type="button"
-                    class="action"
-                    onclick="comingSoon('Examination Monitoring')">
-
+                <button class="action">
                     Monitor Exam
-
                 </button>
-
             </div>
 
         </div>
@@ -824,37 +663,27 @@ input:focus{
 </div>
 
 
-<!-- =====================================================
-     STUDENT DASHBOARD
-===================================================== -->
+<!-- STUDENT DASHBOARD -->
 
 <div id="studentDashboard" class="dashboard">
 
     <div class="dashboard-header">
 
-        <h2>
-            🎓 E-Campus Examination Center — Student
-        </h2>
+        <h2>🎓 E-Campus Examination Center — Student</h2>
 
         <button
-            type="button"
             class="logout"
             onclick="logout()">
-
             Logout
-
         </button>
 
     </div>
-
 
     <div class="dashboard-content">
 
         <div class="welcome">
 
-            <h1>
-                Student Examination Portal
-            </h1>
+            <h1>Student Examination Portal</h1>
 
             <p>
                 Welcome to your examination center.
@@ -862,11 +691,9 @@ input:focus{
 
         </div>
 
-
         <div class="cards">
 
             <div class="dashboard-card">
-
                 <h3>📚 Preparation Room</h3>
 
                 <p>
@@ -874,40 +701,24 @@ input:focus{
                     using available preparation materials.
                 </p>
 
-                <button
-                    type="button"
-                    class="action"
-                    onclick="comingSoon('Preparation Room')">
-
+                <button class="action">
                     Enter Prep Room
-
                 </button>
-
             </div>
 
-
             <div class="dashboard-card">
-
                 <h3>⏱️ Upcoming Examination</h3>
 
                 <p>
                     Your scheduled examinations will appear here.
                 </p>
 
-                <button
-                    type="button"
-                    class="action"
-                    onclick="comingSoon('Upcoming Examination')">
-
+                <button class="action">
                     View Examination
-
                 </button>
-
             </div>
 
-
             <div class="dashboard-card">
-
                 <h3>🔒 Examination Room</h3>
 
                 <p>
@@ -915,15 +726,9 @@ input:focus{
                     when your scheduled examination begins.
                 </p>
 
-                <button
-                    type="button"
-                    class="action"
-                    onclick="comingSoon('Examination Room')">
-
+                <button class="action">
                     Enter Examination
-
                 </button>
-
             </div>
 
         </div>
@@ -933,161 +738,95 @@ input:focus{
 </div>
 
 
-<!-- =====================================================
-     JAVASCRIPT
-===================================================== -->
-
 <script>
 
-/* =====================================================
-   SUPABASE
-===================================================== */
+/* =========================================================
+   SUPABASE CONFIGURATION
+   ========================================================= */
 
 const SUPABASE_URL =
     "https://nchopcxhbggydnzyrhtf.supabase.co";
 
 const SUPABASE_ANON_KEY =
-    "sb_publishable_Dw3tmVPtZ5cxg9aBHIPBnQ_WiJOqeCF";
+    "sb_publishable_Dw3tmVPtZ5cxG9aBHIPBnQ_WiJOqeCF";
+
+const supabaseClient =
+    window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_ANON_KEY
+    );
 
 
-let supabaseClient = null;
+/* =========================================================
+   CURRENT ROLE
+   ========================================================= */
 
 let selectedRole = null;
 
 
-/* =====================================================
-   INITIALISE SUPABASE
-===================================================== */
-
-function initialiseSupabase(){
-
-    try{
-
-        if(
-            typeof window.supabase === "undefined"
-        ){
-
-            console.error(
-                "Supabase library did not load."
-            );
-
-            return false;
-        }
-
-
-        supabaseClient =
-            window.supabase.createClient(
-                SUPABASE_URL,
-                SUPABASE_ANON_KEY
-            );
-
-
-        console.log(
-            "Supabase connected successfully."
-        );
-
-
-        return true;
-
-    }catch(error){
-
-        console.error(
-            "Supabase initialization error:",
-            error
-        );
-
-        return false;
-    }
-}
-
-
-/* =====================================================
+/* =========================================================
    OPEN LOGIN
-===================================================== */
+   ========================================================= */
 
-function openLogin(role){
+function openLogin(role) {
 
     selectedRole = role;
-
 
     const modal =
         document.getElementById("loginModal");
 
-
     const title =
         document.getElementById("loginTitle");
-
 
     const subtitle =
         document.getElementById("loginSubtitle");
 
-
     const message =
         document.getElementById("message");
 
-
     message.className = "message";
-
-    message.textContent = "";
-
+    message.innerHTML = "";
 
     document.getElementById("email").value = "";
-
     document.getElementById("password").value = "";
 
+    if (role === "admin") {
 
-    if(role === "admin"){
+        title.innerHTML = "Administration Login";
 
-        title.textContent =
-            "Administration Login";
-
-        subtitle.textContent =
+        subtitle.innerHTML =
             "Sign in to manage the examination center.";
 
     }
 
+    if (role === "lecturer") {
 
-    if(role === "lecturer"){
+        title.innerHTML = "Lecturer Login";
 
-        title.textContent =
-            "Lecturer Login";
-
-        subtitle.textContent =
+        subtitle.innerHTML =
             "Sign in to prepare and manage examinations.";
 
     }
 
+    if (role === "student") {
 
-    if(role === "student"){
+        title.innerHTML = "Student Login";
 
-        title.textContent =
-            "Student Login";
-
-        subtitle.textContent =
+        subtitle.innerHTML =
             "Sign in to access your examinations.";
 
     }
 
-
     modal.classList.add("show");
-
-
-    setTimeout(function(){
-
-        document
-            .getElementById("email")
-            .focus();
-
-    },100);
 
 }
 
 
-/* =====================================================
+/* =========================================================
    CLOSE LOGIN
-===================================================== */
+   ========================================================= */
 
-function closeLogin(){
+function closeLogin() {
 
     document
         .getElementById("loginModal")
@@ -1096,41 +835,16 @@ function closeLogin(){
 }
 
 
-/* =====================================================
-   CLOSE MODAL WHEN BACKGROUND IS CLICKED
-===================================================== */
-
-document
-    .getElementById("loginModal")
-    .addEventListener(
-        "click",
-        function(event){
-
-            if(
-                event.target ===
-                this
-            ){
-
-                closeLogin();
-
-            }
-
-        }
-    );
-
-
-/* =====================================================
+/* =========================================================
    SHOW MESSAGE
-===================================================== */
+   ========================================================= */
 
-function showMessage(text,type){
+function showMessage(text, type) {
 
     const message =
         document.getElementById("message");
 
-
-    message.textContent = text;
-
+    message.innerHTML = text;
 
     message.className =
         "message " + type;
@@ -1138,174 +852,111 @@ function showMessage(text,type){
 }
 
 
-/* =====================================================
-   LOGIN FORM
-===================================================== */
+/* =========================================================
+   LOGIN
+   ========================================================= */
 
 document
-    .getElementById("loginForm")
-    .addEventListener(
-        "submit",
-        async function(event){
+.getElementById("loginForm")
+.addEventListener("submit", async function(event) {
 
-            event.preventDefault();
+    event.preventDefault();
 
+    const email =
+        document.getElementById("email").value.trim();
 
-            const email =
-                document
-                    .getElementById("email")
-                    .value
-                    .trim();
+    const password =
+        document.getElementById("password").value;
 
+    const loginButton =
+        document.getElementById("loginButton");
 
-            const password =
-                document
-                    .getElementById("password")
-                    .value;
+    const loading =
+        document.getElementById("loading");
 
+    loginButton.disabled = true;
 
-            const loginButton =
-                document.getElementById(
-                    "loginButton"
-                );
+    loading.style.display = "block";
 
+    showMessage("", "success");
 
-            const loading =
-                document.getElementById(
-                    "loading"
-                );
+    try {
 
+        const {
+            data,
+            error
+        } = await supabaseClient.auth.signInWithPassword({
+            email: email,
+            password: password
+        });
 
-            loginButton.disabled = true;
-
-            loading.style.display = "block";
-
-
-            document
-                .getElementById("message")
-                .className = "message";
-
-
-            try{
-
-                if(!supabaseClient){
-
-                    const connected =
-                        initialiseSupabase();
-
-
-                    if(!connected){
-
-                        throw new Error(
-                            "The Supabase connection could not be initialized. Please refresh the page and try again."
-                        );
-
-                    }
-
-                }
-
-
-                const result =
-                    await supabaseClient.auth
-                    .signInWithPassword({
-
-                        email:email,
-
-                        password:password
-
-                    });
-
-
-                if(result.error){
-
-                    throw result.error;
-
-                }
-
-
-                if(
-                    !result.data ||
-                    !result.data.user
-                ){
-
-                    throw new Error(
-                        "Login failed. No user account was returned."
-                    );
-
-                }
-
-
-                showMessage(
-                    "Login successful. Opening dashboard...",
-                    "success"
-                );
-
-
-                setTimeout(function(){
-
-                    closeLogin();
-
-                    openDashboard(
-                        selectedRole
-                    );
-
-                },500);
-
-
-            }catch(error){
-
-                console.error(
-                    "LOGIN ERROR:",
-                    error
-                );
-
-
-                showMessage(
-                    error.message ||
-                    "Unable to login. Please check your email and password.",
-                    "error"
-                );
-
-
-            }finally{
-
-                loginButton.disabled = false;
-
-                loading.style.display = "none";
-
-            }
-
+        if (error) {
+            throw error;
         }
-    );
+
+        if (!data.user) {
+            throw new Error(
+                "Login failed. No user account was returned."
+            );
+        }
+
+        showMessage(
+            "Login successful. Opening your dashboard...",
+            "success"
+        );
+
+        setTimeout(function() {
+
+            closeLogin();
+
+            openDashboard(selectedRole);
+
+        }, 500);
+
+    } catch (error) {
+
+        console.error(error);
+
+        showMessage(
+            error.message ||
+            "Unable to login. Please check your email and password.",
+            "error"
+        );
+
+    } finally {
+
+        loginButton.disabled = false;
+
+        loading.style.display = "none";
+
+    }
+
+});
 
 
-/* =====================================================
+/* =========================================================
    OPEN DASHBOARD
-===================================================== */
+   ========================================================= */
 
-function openDashboard(role){
+function openDashboard(role) {
 
     document
         .getElementById("homePage")
         .classList.add("hidden");
 
-
     document
         .getElementById("adminDashboard")
         .classList.remove("active");
-
 
     document
         .getElementById("lecturerDashboard")
         .classList.remove("active");
 
-
     document
         .getElementById("studentDashboard")
         .classList.remove("active");
 
-
-    if(role === "admin"){
+    if (role === "admin") {
 
         document
             .getElementById("adminDashboard")
@@ -1313,8 +964,7 @@ function openDashboard(role){
 
     }
 
-
-    if(role === "lecturer"){
+    if (role === "lecturer") {
 
         document
             .getElementById("lecturerDashboard")
@@ -1322,8 +972,7 @@ function openDashboard(role){
 
     }
 
-
-    if(role === "student"){
+    if (role === "student") {
 
         document
             .getElementById("studentDashboard")
@@ -1334,46 +983,33 @@ function openDashboard(role){
 }
 
 
-/* =====================================================
+/* =========================================================
    LOGOUT
-===================================================== */
+   ========================================================= */
 
-async function logout(){
+async function logout() {
 
-    try{
+    try {
 
-        if(supabaseClient){
+        await supabaseClient.auth.signOut();
 
-            await supabaseClient
-                .auth
-                .signOut();
+    } catch (error) {
 
-        }
-
-    }catch(error){
-
-        console.error(
-            "Logout error:",
-            error
-        );
+        console.error(error);
 
     }
-
 
     document
         .getElementById("adminDashboard")
         .classList.remove("active");
 
-
     document
         .getElementById("lecturerDashboard")
         .classList.remove("active");
 
-
     document
         .getElementById("studentDashboard")
         .classList.remove("active");
-
 
     document
         .getElementById("homePage")
@@ -1382,25 +1018,43 @@ async function logout(){
 }
 
 
-/* =====================================================
-   TEMPORARY BUTTON MESSAGE
-===================================================== */
+/* =========================================================
+   CHECK EXISTING LOGIN SESSION
+   ========================================================= */
 
-function comingSoon(feature){
+async function checkSession() {
 
-    alert(
-        feature +
-        " will be connected to the examination system in the next build stage."
-    );
+    try {
+
+        const {
+            data
+        } = await supabaseClient.auth.getSession();
+
+        if (data.session) {
+
+            console.log(
+                "Existing Supabase session detected."
+            );
+
+        }
+
+    } catch (error) {
+
+        console.error(
+            "Session check failed:",
+            error
+        );
+
+    }
 
 }
 
 
-/* =====================================================
-   START APPLICATION
-===================================================== */
+/* =========================================================
+   START
+   ========================================================= */
 
-initialiseSupabase();
+checkSession();
 
 </script>
 
